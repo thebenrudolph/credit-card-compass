@@ -22,12 +22,39 @@ OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "src/data/catalogue.jso
 # An empty list means the bonus is in-store only or through an issuer travel portal,
 # so the extension never applies it at an ordinary checkout.
 # ASSUMPTION: hand-built Dec 13, 2026 from each brand's public site. Verify before beta.
+LOBLAW_GROCERY = [
+    "loblaws.ca", "pcexpress.ca", "realcanadiansuperstore.ca", "atlanticsuperstore.ca",
+    "nofrills.ca", "zehrs.ca", "fortinos.ca", "valumart.ca", "wholesaleclub.ca",
+    "yourindependentgrocer.ca", "independentcitymarket.ca", "provigo.ca", "maxi.ca",
+]
+
+# Store bonuses the dataset (v0.2.0) is missing, checked Dec 13, 2026. Applied on top of
+# cards.json until the dataset itself is fixed.
+EXTRA_BONUSES = {
+    # Milesopedia "Is it worth getting a Walmart Mastercard?" (updated Nov 18, 2026):
+    # both cards earn 3% at Walmart.ca and in Walmart stores, 1% elsewhere.
+    "walmart-rewards-world-mastercard": [
+        {"merchant": "Walmart", "domains": ["walmart.ca"], "multiplier": 3.0, "capNote": None}],
+    "walmart-rewards-mastercard": [
+        {"merchant": "Walmart", "domains": ["walmart.ca"], "multiplier": 3.0, "capNote": None}],
+    # MBNA Amazon.ca Rewards Mastercard (NerdWallet review, Sep 2025; Milesopedia card page):
+    # 2.5% at Amazon.ca and Whole Foods with Prime, 1.5% without. Uses the Prime rate.
+    "mastercard-rewards-amazon-qc": [
+        {"merchant": "Amazon.ca and Whole Foods (with Prime)", "domains": ["amazon.ca", "wholefoodsmarket.com"],
+         "multiplier": 2.5, "capNote": "2.5% needs Amazon Prime; 1.5% without"}],
+}
+
 MERCHANT_DOMAINS = {
     "Air Canada": ["aircanada.com"],
     "Blue Rewards Travel (Expedia) and partners (Pharmasave, Global Pet Foods, others)": [],
     "CIBC Rewards Centre travel": [],
     "CIBC by Expedia": [],
-    "Canadian Tire / Sport Chek / Mark's": ["canadiantire.ca", "sportchek.ca", "marks.com"],
+    # Triangle's 4% list (triangle.canadiantire.ca, Dec 2026): Canadian Tire, Sport Chek, Mark's /
+    # L'Equipeur, Party City, Atmosphere, Pro Hockey Life, participating Sports Experts.
+    "Canadian Tire / Sport Chek / Mark's": [
+        "canadiantire.ca", "sportchek.ca", "marks.com", "partycity.ca", "atmosphere.ca",
+        "prohockeylife.com", "sportsexperts.ca",
+    ],
     "Cathay Pacific": ["cathaypacific.com"],
     "Costco gas stations": [],
     "Costco.ca": ["costco.ca"],
@@ -36,10 +63,8 @@ MERCHANT_DOMAINS = {
     "Expedia for TD": [],
     "Hilton hotels": ["hilton.com"],
     "Hyatt": ["hyatt.com"],
-    "Loblaw banner grocery stores": [
-        "loblaws.ca", "pcexpress.ca", "realcanadiansuperstore.ca", "nofrills.ca",
-        "zehrs.ca", "fortinos.ca", "provigo.ca", "maxi.ca", "yourindependentgrocer.ca",
-    ],
+    # Every Loblaw grocery banner's site, plus Joe Fresh, which PC Financial lists with them.
+    "Loblaw banner grocery stores": LOBLAW_GROCERY + ["joefresh.com"],
     "Marriott Bonvoy hotels": ["marriott.com"],
     "More Rewards partner stores (Save-On-Foods, Pharmasave and others)": ["saveonfoods.com"],
     "Porter Airlines": ["flyporter.com"],
@@ -118,6 +143,8 @@ def main():
                 "merchant": b["merchant"], "domains": MERCHANT_DOMAINS[b["merchant"]],
                 "multiplier": b["multiplier"], "capNote": b["cap"],
             })
+        known = {b["merchant"] for b in bonuses}
+        bonuses += [b for b in EXTRA_BONUSES.get(c["id"], []) if b["merchant"] not in known]
         prog = programs[c["rewards_program"]]
         override = {}
         if c["cpp_default"] != prog["cpp"]["benchmark"]:
