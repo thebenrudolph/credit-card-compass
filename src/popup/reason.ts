@@ -28,6 +28,8 @@ export function reasonText(e: CardEarn, cat: Catalogue): string {
   }
   if (r.fxFeePct > 0) {
     parts.push(`Includes the ${num(r.fxFeePct)}% foreign transaction fee${e.card.fxFeeKnown ? "" : " (assumed)"}.`);
+  } else if (r.foreign) {
+    parts.push("No foreign transaction fee.");
   }
   return parts.join(" ");
 }

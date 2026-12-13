@@ -1,7 +1,8 @@
 /**
  * Credit Card Compass popup: six screens ported from the HTML prototype.
- * Phase 1: the user picks the category and amount by hand. Phase 2 fills them from the
- * checkout page, and Phase 3 adds detection confidence.
+ * Phase 2: on open, the popup reads the active tab (domain, cart total, currency). The user
+ * picks the category once per site and it is remembered on this device. Phase 3 adds
+ * category detection. Without a readable page, the user picks category and amount by hand.
  */
 import { useEffect, useMemo, useState } from "react";
 import { recommend } from "../engine/engine";
@@ -9,11 +10,13 @@ import type { Card, CardEarn, CategoryId, Preset } from "../engine/types";
 import { DEFAULT_STATE, loadState, saveState, type SavedState } from "../storage";
 import { catalogue, CATEGORY_UI, dataDateLabel, FIXED_PROGRAMS, money, PICKABLE } from "./data";
 import { Icon, Logo, Sprite } from "./icons";
+import { readActiveTab, type PageContext } from "./page";
 import { rateLabel, reasonText } from "./reason";
 
 type Screen = "welcome" | "wallet" | "recommend" | "confirm" | "settings" | "empty";
 
 const cardById = new Map(catalogue.cards.map((c) => [c.id, c]));
+const CURRENCIES = ["CAD", "USD", "EUR", "GBP"];
 
 function Art({ card, large }: { card: Card; large?: boolean }) {
   return (
@@ -26,14 +29,54 @@ function CategoryDot({ id, className }: { id: CategoryId; className: string }) {
   return <span className={`${className} tone-${k.tone}`}><Icon name={k.icon} /></span>;
 }
 
+/** What is being bought: from the page when there is one, else typed by the user. */
+interface Purchase {
+  page: PageContext | null;
+  category: CategoryId;
+  total: number;
+  currency: string;
+  /** True when the total came from the page. */
+  totalRead: boolean;
+  /** True when this site's category was saved earlier or just now. */
+  saved: boolean;
+}
+
+interface Session {
+  category: CategoryId;
+  total: number;
+  totalRead: boolean;
+  currency: string;
+  saved: boolean;
+  /** True once the user has seen the category check for this page. */
+  asked: boolean;
+}
+
 export function App() {
   const [state, setState] = useState<SavedState | null>(null);
+  const [page, setPage] = useState<PageContext | null>(null);
+  const [session, setSession] = useState<Session>({ category: "other", total: 100, totalRead: false, currency: "CAD", saved: false, asked: false });
   const [screen, setScreen] = useState<Screen>("welcome");
 
   useEffect(() => {
-    loadState().then((s) => {
+    Promise.all([loadState(), readActiveTab().catch(() => null)]).then(([s, p]) => {
       setState(s);
-      setScreen(s.wallet.length ? "recommend" : "welcome");
+      setPage(p);
+      if (p) {
+        const saved = s.overrides[p.domain];
+        const total = p.facts?.total ?? null;
+        setSession({
+          category: saved ?? "other",
+          total: total ?? 100,
+          totalRead: total !== null,
+          currency: p.facts?.currency ?? "CAD",
+          saved: !!saved,
+          asked: !!saved,
+        });
+        setScreen(!s.wallet.length ? "empty" : saved ? "recommend" : "confirm");
+      } else {
+        setSession((x) => ({ ...x, category: s.lastCategory, total: s.lastTotal }));
+        setScreen(s.wallet.length ? "recommend" : "welcome");
+      }
     });
   }, []);
 
@@ -46,17 +89,39 @@ export function App() {
 
   if (!state) return <Sprite />;
 
-  const go = (s: Screen) => setScreen(s === "recommend" && state.wallet.length === 0 ? "empty" : s);
+  const purchase: Purchase = { page, ...session };
+  const setPurchase = (patch: Partial<Session>) => {
+    setSession((x) => ({ ...x, ...patch }));
+    // Without a page, remember the typed category and amount for next time.
+    if (!page) {
+      const p: Partial<SavedState> = {};
+      if (patch.category) p.lastCategory = patch.category;
+      if (patch.total) p.lastTotal = patch.total;
+      if (Object.keys(p).length) update(p);
+    }
+  };
+  const rememberCategory = () => {
+    if (!page) return;
+    update({ overrides: { ...state.overrides, [page.domain]: session.category } });
+    setSession((x) => ({ ...x, saved: true }));
+  };
+
+  const go = (s: Screen) => {
+    if (s === "recommend" && state.wallet.length === 0) s = "empty";
+    else if (s === "recommend" && page && !session.asked && screen !== "confirm") s = "confirm";
+    setScreen(s);
+  };
+  const props = { state, update, go, purchase, setPurchase };
 
   return (
     <>
       <Sprite />
       {screen === "welcome" && <Welcome go={go} />}
-      {screen === "wallet" && <Wallet state={state} update={update} go={go} />}
-      {screen === "recommend" && <Recommend state={state} update={update} go={go} />}
-      {screen === "confirm" && <CategoryPick state={state} update={update} go={go} />}
-      {screen === "settings" && <Settings state={state} update={update} go={go} />}
-      {screen === "empty" && <Empty go={go} />}
+      {screen === "wallet" && <Wallet {...props} />}
+      {screen === "recommend" && <Recommend {...props} />}
+      {screen === "confirm" && <CategoryPick {...props} rememberCategory={rememberCategory} />}
+      {screen === "settings" && <Settings {...props} />}
+      {screen === "empty" && <Empty go={go} purchase={purchase} />}
     </>
   );
 }
@@ -65,6 +130,8 @@ interface ScreenProps {
   state: SavedState;
   update: (patch: Partial<SavedState>) => void;
   go: (s: Screen) => void;
+  purchase: Purchase;
+  setPurchase: (patch: Partial<Session>) => void;
 }
 
 /* ---------- 1. Welcome ---------- */
@@ -168,26 +235,63 @@ function Wallet({ state, update, go }: ScreenProps) {
 }
 
 /* ---------- 3. Recommendation ---------- */
-function useRanking(state: SavedState, category: CategoryId) {
+function useRanking(state: SavedState, p: Purchase, category: CategoryId = p.category) {
   return useMemo(
-    () => recommend(state.wallet, { total: state.lastTotal, category }, catalogue, state.values, state.defaultCard),
-    [state.wallet, state.lastTotal, category, state.values, state.defaultCard],
+    () => recommend(
+      state.wallet,
+      { total: p.total, category, domain: p.page?.domain, currency: p.currency },
+      catalogue, state.values, state.defaultCard,
+    ),
+    [state.wallet, p.total, category, p.page, p.currency, state.values, state.defaultCard],
   );
 }
 
-function Recommend({ state, update, go }: ScreenProps) {
+function PurchaseRow({ purchase, setPurchase, go }: Pick<ScreenProps, "purchase" | "setPurchase" | "go">) {
+  const [amount, setAmount] = useState(purchase.total.toFixed(2));
+  const k = CATEGORY_UI[purchase.category];
+  const commit = (raw: string) => {
+    const v = parseFloat(raw.replace(/[$,\s]/g, ""));
+    if (Number.isFinite(v) && v > 0 && v < 1_000_000) setPurchase({ total: Math.round(v * 100) / 100, totalRead: false });
+    else setAmount(purchase.total.toFixed(2));
+  };
+  const page = purchase.page;
+  return (
+    <>
+      <div className="merchant">
+        <CategoryDot id={purchase.category} className="cat" />
+        <button type="button" className="m pick-cat" onClick={() => go("confirm")}>
+          <b>{page ? page.name : k.name}{" "}
+            {page && <span className={`conf ${purchase.saved ? "high" : "medium"}`}>{purchase.saved ? "Saved" : "Your pick"}</span>}
+          </b>
+          <span>{page ? `${k.name} · Change` : "Change category"}</span>
+        </button>
+        <label className="amount" title="Purchase amount">
+          <select aria-label="Currency" value={CURRENCIES.includes(purchase.currency) ? purchase.currency : "other"}
+            onChange={(e) => setPurchase({ currency: e.target.value === "other" ? "XXX" : e.target.value })}>
+            {CURRENCIES.map((c) => <option key={c} value={c}>{c}</option>)}
+            <option value="other">Other</option>
+          </select>
+          <input inputMode="decimal" aria-label="Purchase amount" value={amount}
+            onChange={(e) => setAmount(e.target.value)}
+            onBlur={(e) => commit(e.target.value)}
+            onKeyDown={(e) => { if (e.key === "Enter") commit((e.target as HTMLInputElement).value); }} />
+        </label>
+      </div>
+      {page && !purchase.totalRead && (
+        <p className="fine note">{page.facts ? "Couldn't find the cart total on this page." : "This page can't be read."} Check the amount.</p>
+      )}
+      {purchase.currency !== "CAD" && (
+        <p className="fine note">Foreign currency: each card's FX fee is taken off.</p>
+      )}
+    </>
+  );
+}
+
+function Recommend({ state, go, purchase, setPurchase }: ScreenProps) {
   const [used, setUsed] = useState(false);
-  const [amount, setAmount] = useState(state.lastTotal.toFixed(2));
-  const rec = useRanking(state, state.lastCategory);
+  const rec = useRanking(state, purchase);
   const { best, defaultEarn, uplift } = rec;
   const rest = rec.ranked.slice(1);
-  const k = CATEGORY_UI[state.lastCategory];
-
-  const commitAmount = (raw: string) => {
-    const v = parseFloat(raw.replace(/[$,\s]/g, ""));
-    if (Number.isFinite(v) && v > 0 && v < 1_000_000) update({ lastTotal: Math.round(v * 100) / 100 });
-    else setAmount(state.lastTotal.toFixed(2));
-  };
 
   return (
     <section className="screen on" id="recommend">
@@ -198,19 +302,7 @@ function Recommend({ state, update, go }: ScreenProps) {
         <button className="icon-btn" onClick={() => go("settings")} aria-label="Settings"><Icon name="gear" /></button>
       </header>
       <div className="body">
-        <div className="merchant">
-          <CategoryDot id={state.lastCategory} className="cat" />
-          <button type="button" className="m pick-cat" onClick={() => go("confirm")}>
-            <b>{k.name}</b><span>Change category</span>
-          </button>
-          <label className="amount" title="Purchase amount">
-            <i>$</i>
-            <input inputMode="decimal" aria-label="Purchase amount" value={amount}
-              onChange={(e) => setAmount(e.target.value)}
-              onBlur={(e) => commitAmount(e.target.value)}
-              onKeyDown={(e) => { if (e.key === "Enter") commitAmount((e.target as HTMLInputElement).value); }} />
-          </label>
-        </div>
+        <PurchaseRow purchase={purchase} setPurchase={setPurchase} go={go} />
         {best && <BestCard best={best} defaultEarn={defaultEarn} uplift={uplift} />}
         {rest.length > 0 && <h3 className="label">Your other cards</h3>}
         <ol className="ranked">
@@ -228,7 +320,7 @@ function Recommend({ state, update, go }: ScreenProps) {
         <p className="fine estimate">Estimate. Rewards data checked {dataDateLabel}. Final category is set by the store's bank.</p>
       </div>
       <footer className="actions split">
-        <button className="btn ghost" onClick={() => go("confirm")}>Change category</button>
+        <button className="btn ghost" onClick={() => go("confirm")}>Wrong category?</button>
         <button className={`btn primary${used ? " done" : ""}`} onClick={() => setUsed(true)}>{used ? "Thanks, noted" : "I used this card"}</button>
       </footer>
     </section>
@@ -251,24 +343,37 @@ function BestCard({ best, defaultEarn, uplift }: { best: CardEarn; defaultEarn: 
   );
 }
 
-/* ---------- 4. Category pick ---------- */
-function CategoryPick({ state, update, go }: ScreenProps) {
-  const rec = useRanking(state, state.lastCategory);
-  const best = rec.best;
+/* ---------- 4. Category check ---------- */
+function CategoryPick({ state, go, purchase, setPurchase, rememberCategory }: ScreenProps & { rememberCategory: () => void }) {
+  const [remember, setRemember] = useState(true);
+  const best = useRanking(state, purchase).best;
+  const page = purchase.page;
+  const done = () => {
+    setPurchase({ asked: true });
+    if (page && remember) rememberCategory();
+    go("recommend");
+  };
   return (
     <section className="screen on" id="confirm">
       <header className="bar">
-        <button className="icon-btn" onClick={() => go("recommend")} aria-label="Back"><Icon name="back" /></button>
-        <h2>What are you buying?</h2>
+        <button className="icon-btn" onClick={done} aria-label="Back"><Icon name="back" /></button>
+        <h2>{page ? page.domain : "What are you buying?"}</h2>
+        {page && !purchase.saved && <span className="conf low">New site</span>}
       </header>
       <div className="body">
         <div className="ask">
-          <p className="q">Pick the closest category</p>
-          <p className="why">Stores set the real category with their bank, so this is our best match. Online purchase bonuses are added automatically.</p>
+          <p className="q">{page ? <>What are you buying on <b>{page.name}</b>?</> : "Pick the closest category"}</p>
+          <p className="why">
+            {page
+              ? "Pick the closest category. Stores set the real one with their bank, so this is our best match."
+              : "Stores set the real category with their bank, so this is our best match."}
+            {" "}Online purchase bonuses are added automatically.
+          </p>
         </div>
         <div className="cat-grid" role="radiogroup" aria-label="Category">
           {PICKABLE.map((id) => (
-            <button type="button" role="radio" key={id} aria-checked={id === state.lastCategory} onClick={() => update({ lastCategory: id })}>
+            <button type="button" role="radio" key={id} aria-checked={id === purchase.category}
+              onClick={() => setPurchase({ category: id, saved: false })}>
               <CategoryDot id={id} className="dot" />{CATEGORY_UI[id].name}
             </button>
           ))}
@@ -276,13 +381,18 @@ function CategoryPick({ state, update, go }: ScreenProps) {
         {best && (
           <div className="mini-result">
             <Art card={best.card} />
-            <div className="meta"><b>Best: {best.card.short}</b><span>{CATEGORY_UI[state.lastCategory].name} on {money(state.lastTotal)}</span></div>
+            <div className="meta"><b>Best: {best.card.short}</b><span>{CATEGORY_UI[purchase.category].name} on {money(purchase.total)}</span></div>
             <span className="v">{money(best.earn)}</span>
           </div>
         )}
+        {page && (
+          <label className="check">
+            <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} /> Remember for {page.domain}
+          </label>
+        )}
       </div>
       <footer className="actions">
-        <button className="btn primary" onClick={() => go("recommend")}>Show my best card</button>
+        <button className="btn primary" onClick={done}>Show my best card</button>
       </footer>
     </section>
   );
@@ -365,6 +475,12 @@ function Settings({ state, update, go }: ScreenProps) {
           <div><b>Rewards data</b><span>Version {catalogue.version}, last checked {dataDateLabel}</span></div>
         </div>
         <div className="row">
+          <div><b>Site categories</b><span>{Object.keys(state.overrides).length} sites remembered on this computer</span></div>
+          {Object.keys(state.overrides).length > 0 && (
+            <button type="button" className="btn ghost small" onClick={() => update({ overrides: {} })}>Clear</button>
+          )}
+        </div>
+        <div className="row">
           <div><b>Your data</b><span>Your wallet and settings are saved on this computer only.</span></div>
         </div>
       </div>
@@ -373,7 +489,7 @@ function Settings({ state, update, go }: ScreenProps) {
 }
 
 /* ---------- 6. Empty wallet ---------- */
-function Empty({ go }: { go: (s: Screen) => void }) {
+function Empty({ go, purchase }: { go: (s: Screen) => void; purchase: Purchase }) {
   return (
     <section className="screen on" id="empty">
       <header className="bar brand">
@@ -385,6 +501,13 @@ function Empty({ go }: { go: (s: Screen) => void }) {
         <div className="ghost-cards"><i /><i /><i /></div>
         <h2 className="title-sm">Add your first card</h2>
         <p className="muted">Pick the cards you hold and Compass will tell you which one earns the most here. It takes about two minutes.</p>
+        {purchase.page && (
+          <div className="merchant compact">
+            <CategoryDot id={purchase.category} className="cat" />
+            <div className="m"><b>{purchase.page.name}</b><span>{purchase.page.domain}</span></div>
+            {purchase.totalRead && <div className="amt">{money(purchase.total)}<small>cart total</small></div>}
+          </div>
+        )}
       </div>
       <footer className="actions">
         <button className="btn primary" onClick={() => go("wallet")}>Add my cards</button>

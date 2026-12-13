@@ -79,7 +79,7 @@ export function earnFor(card: Card, purchase: Purchase, cat: Catalogue, values: 
 
   const reason: Reason = {
     source, category: purchase.category, multiplier, cpp, program: card.program,
-    bonusMerchant, cap, capSplit, fxFeePct,
+    bonusMerchant, cap, capSplit, fxFeePct, foreign,
   };
   return { card, earn, pct: total > 0 ? (earn / total) * 100 : 0, reason };
 }

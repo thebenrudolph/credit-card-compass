@@ -103,6 +103,8 @@ export interface Reason {
   capSplit: boolean;
   /** FX fee subtracted, in percent of the total (0 when the page is in CAD). */
   fxFeePct: number;
+  /** True when the purchase is not in CAD. */
+  foreign: boolean;
 }
 
 export interface CardEarn {

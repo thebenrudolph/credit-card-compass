@@ -5,7 +5,7 @@
   "description": "See which of your credit cards earns the most on a purchase. Guidance only: no card numbers, no payments.",
   "action": { "default_popup": "popup.html", "default_title": "Credit Card Compass" },
   "background": { "service_worker": "background.js", "type": "module" },
-  "permissions": ["storage"],
+  "permissions": ["activeTab", "scripting", "storage"],
   "commands": {
     "_execute_action": { "suggested_key": { "default": "Alt+Shift+C" }, "description": "Open Credit Card Compass" }
   }

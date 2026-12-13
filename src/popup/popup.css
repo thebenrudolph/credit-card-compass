@@ -231,3 +231,9 @@ body.tab .screen{border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.18);overf
 .amount i{font-style:normal;font-weight:800;color:var(--muted)}
 .amount input{width:100%;border:0;background:none;outline:none;text-align:right;font-weight:800;font-size:15px}
 .not-best{padding:14px;border-radius:var(--r);background:var(--surface);font-size:13px;color:var(--muted)}
+/* Phase 2: currency picker inside the amount box, and notes under the purchase row */
+.amount{width:160px;gap:4px}
+.amount select{min-width:48px;border:0;background:none;font-weight:700;font-size:12px;color:var(--muted);padding:0;cursor:pointer;outline:none}
+.fine.note{margin:-6px 0 10px;color:var(--amber)}
+.merchant .m b .conf{margin-left:4px;vertical-align:1px}
+.btn.small{flex:none;height:32px;padding:0 14px;font-size:12.5px}

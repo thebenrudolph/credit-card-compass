@@ -3,7 +3,7 @@
  * localStorage when the popup runs as a plain page (vite dev server, tests).
  * Only card product ids and preferences are stored: never card numbers or names (A1).
  */
-import type { CategoryId, ValueSettings } from "./engine/types";
+import { CATEGORY_IDS, type CategoryId, type ValueSettings } from "./engine/types";
 
 export interface SavedState {
   wallet: string[];
@@ -14,6 +14,8 @@ export interface SavedState {
   /** The last category and amount used, so the popup reopens where the user left it. */
   lastCategory: CategoryId;
   lastTotal: number;
+  /** Categories the user picked per site (PRD D4), by registrable domain. Stays on this device. */
+  overrides: Record<string, CategoryId>;
 }
 
 export const DEFAULT_STATE: SavedState = {
@@ -24,6 +26,7 @@ export const DEFAULT_STATE: SavedState = {
   showBusiness: false,
   lastCategory: "grocery",
   lastTotal: 100,
+  overrides: {},
 };
 
 const KEY = "ccc:state:v1";
@@ -38,6 +41,9 @@ export function normalize(raw: unknown): SavedState {
     if (typeof v === "number" && Number.isFinite(v) && v >= 0 && v < 20) custom[k] = v;
   }
   const preset = s.values?.preset;
+  const isCat = (x: unknown): x is CategoryId => typeof x === "string" && (CATEGORY_IDS as readonly string[]).includes(x);
+  const overrides: Record<string, CategoryId> = {};
+  for (const [k, v] of Object.entries(s.overrides ?? {})) if (isCat(v)) overrides[k] = v;
   return {
     ...DEFAULT_STATE,
     wallet,
@@ -45,8 +51,9 @@ export function normalize(raw: unknown): SavedState {
     values: { preset: preset === "simple" || preset === "maximizer" ? preset : "benchmark", custom },
     quiet: typeof s.quiet === "boolean" ? s.quiet : DEFAULT_STATE.quiet,
     showBusiness: s.showBusiness === true,
-    lastCategory: typeof s.lastCategory === "string" ? (s.lastCategory as CategoryId) : DEFAULT_STATE.lastCategory,
+    lastCategory: isCat(s.lastCategory) ? s.lastCategory : DEFAULT_STATE.lastCategory,
     lastTotal: typeof s.lastTotal === "number" && s.lastTotal > 0 ? s.lastTotal : DEFAULT_STATE.lastTotal,
+    overrides,
   };
 }
 
