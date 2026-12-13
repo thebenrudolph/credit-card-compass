@@ -37,6 +37,10 @@ const cases: [string, string, number | null, string | null][] = [
   ["grocery-delivery.html", "https://www.pcexpress.ca/cart", 16.56, "CAD"],
   ["food-delivery.html", "https://www.ubereats.com/checkout", 48.6, "CAD"],
   ["no-total.html", "https://www.mlb.com/bluejays/tickets", null, null],
+  // Modelled on pages read live in Chrome on Dec 13, 2026 (Shop Pay checkout, Walmart.ca and LCBO carts).
+  ["shop-pay-checkout.html", "https://shop.app/checkout/1/cn/abc/en-ca/shoppay", 63.85, "CAD"],
+  ["walmart-cart.html", "https://www.walmart.ca/en/cart", 14.93, "CAD"],
+  ["lcbo-cart.html", "https://www.lcbo.com/en/checkout/cart/", 18.95, null],
 ];
 
 describe("cart total and currency", () => {
@@ -47,9 +51,14 @@ describe("cart total and currency", () => {
       expect(f.currency).toBe(currency);
     });
   }
-  it("Amazon.ca cart page has only a subtotal, so no total is read", () => {
-    // A subtotal is not what gets charged; the popup asks for the amount instead.
-    expect(read("amazon-ca-cart.html", "https://www.amazon.ca/gp/cart/view.html").total).toBeNull();
+  it("cart pages with only a subtotal fall back to it, flagged as a subtotal", () => {
+    const a = read("amazon-ca-cart.html", "https://www.amazon.ca/gp/cart/view.html");
+    expect([a.total, a.totalKind]).toEqual([67.48, "subtotal"]);
+    const s = read("shopify-cart-subtotal.html", "https://www.tentree.ca/cart");
+    expect([s.total, s.totalKind, s.currency]).toEqual([45, "subtotal", "CAD"]);
+  });
+  it("a real total is flagged as a total", () => {
+    expect(read("walmart-cart.html", "https://www.walmart.ca/en/cart").totalKind).toBe("total");
   });
 });
 

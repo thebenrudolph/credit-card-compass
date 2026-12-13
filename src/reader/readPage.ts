@@ -21,6 +21,8 @@ export interface PageFacts {
   /** How the currency was found. "guess" = a bare $ on a .ca site or a CA$ marker. */
   currencySource: "explicit" | "schema" | "guess" | null;
   total: number | null;
+  /** "total" = what will be charged; "subtotal" = before tax and shipping (cart pages often show only this). */
+  totalKind: "total" | "subtotal" | null;
   totalLabel: string | null;
   lineItems: string[];
   looksLikeCheckout: boolean;
@@ -139,7 +141,8 @@ export function readPage(): PageFacts {
     const a = found[0];
     if (!a) return;
     // A bare "$" next to a stated code ("Total CAD $148.03") takes that code.
-    const stated = a.code ? null : scopeText.match(/\b(CAD|USD|EUR|GBP)\b/)?.[1] ?? null;
+    // Labels often run into the code with no space ("TotalCAD $63.85" on Shop Pay).
+    const stated = a.code ? null : scopeText.match(/(?:^|[^A-Z])(CAD|USD|EUR|GBP)\b/)?.[1] ?? null;
     cands.push({ ...a, code: a.code ?? stated, bare: a.bare && !stated, score: strong ? 3 : 2, order, label: own.slice(0, 60) });
   });
   // Prefer strong labels, then the larger amount (a total beats a line under it), then later in the page.
@@ -148,10 +151,37 @@ export function readPage(): PageFacts {
   // Many nested elements carry the same label; keep the one that is not a container of others.
   let total: number | null = best ? best.value : null;
   let totalLabel: string | null = best ? best.label : null;
+  let totalKind: PageFacts["totalKind"] = best ? "total" : null;
   if (schemaTotal !== null && (!best || best.score < 3)) {
     total = schemaTotal;
     totalLabel = "schema.org totalPaymentDue";
+    totalKind = "total";
     best = null;
+  }
+  // Cart pages often show only a subtotal (Shopify, Amazon.ca). Better than a blind $100.
+  if (total === null) {
+    const subs: Cand[] = [];
+    document.querySelectorAll("body *").forEach((el) => {
+      if (el.children.length > 4) return;
+      const own = text(el);
+      if (!own || own.length > MAX_TEXT || !/^\s*(sub-?total|sous-total)/i.test(own) || hidden(el)) return;
+      let found = amounts(own);
+      let scope: Element | null = el;
+      for (let i = 0; i < 2 && !found.length && scope?.parentElement; i++) {
+        scope = scope.parentElement;
+        const t = text(scope);
+        if (t.length > MAX_TEXT * 2) break;
+        found = amounts(t);
+      }
+      if (found[0]) subs.push({ ...found[0], score: 1, order: subs.length, label: own.slice(0, 60) });
+    });
+    const sub = subs.sort((x, y) => y.value - x.value)[0];
+    if (sub) {
+      best = sub;
+      total = sub.value;
+      totalLabel = sub.label;
+      totalKind = "subtotal";
+    }
   }
 
   // ---- currency ----
@@ -189,6 +219,7 @@ export function readPage(): PageFacts {
     currency,
     currencySource,
     total: total !== null && total > 0 && total < 1_000_000 ? Math.round(total * 100) / 100 : null,
+    totalKind: total !== null && total > 0 && total < 1_000_000 ? totalKind : null,
     totalLabel,
     lineItems: items,
     looksLikeCheckout,

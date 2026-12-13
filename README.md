@@ -2,7 +2,7 @@
 
 Chrome extension (Manifest V3) that tells a Canadian shopper which card in their wallet earns the most on a purchase, in dollars. Guidance only: it never asks for card numbers and never touches payments.
 
-**Status: Phase 2 (reads the checkout).** When you open the popup on a web page, it reads that tab's domain, cart total and currency. The first time on a site you pick the category; it's remembered for that site on this device. Merchant bonuses (for example PC Optimum at Loblaw banners) apply by domain, and foreign-currency pages subtract each card's FX fee. Automatic category detection comes in Phase 3. See the [build plan](https://claude.ai/artifact/YWRgKSaHZRaZ7s6feEoR4D) for all phases.
+**Status: Phase 3 (detects the category).** When you open the popup on a web page, it reads that tab's domain, cart total and currency, then predicts the category: your saved pick for the site first, then a hand-curated map of 130 Canadian shopping sites (`src/data/merchants.json`), then page signals (schema.org types and English/French keywords). It only asks when it isn't sure, and shows a badge (Saved, Matched, Likely, Guess). Stores that don't take a network (Costco and Amex) set those cards aside. When a cart page shows only a subtotal, the popup uses it and says so. See the [build plan](https://claude.ai/artifact/YWRgKSaHZRaZ7s6feEoR4D) for all phases.
 
 ## Try it
 ```sh

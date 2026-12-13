@@ -237,3 +237,5 @@ body.tab .screen{border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.18);overf
 .fine.note{margin:-6px 0 10px;color:var(--amber)}
 .merchant .m b .conf{margin-left:4px;vertical-align:1px}
 .btn.small{flex:none;height:32px;padding:0 14px;font-size:12.5px}
+.ranked.off li{opacity:.55}
+.ranked.off .art{filter:grayscale(1)}
