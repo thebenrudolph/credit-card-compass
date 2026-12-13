@@ -1,0 +1,1053 @@
+{
+ "version": "0.1.0",
+ "dateChecked": "2026-12-13",
+ "note": "Hand-curated first pass. MCCs are the codes these merchants usually post, from public sources and common knowledge; verify with test purchases before beta. notAccepted lists card networks the site is known not to take.",
+ "merchants": [
+  {
+   "domain": "loblaws.ca",
+   "name": "Loblaws",
+   "category": "grocery",
+   "mcc": "5411",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "pcexpress.ca",
+   "name": "PC Express",
+   "category": "grocery",
+   "mcc": "5411",
+   "confidence": "high",
+   "note": "Loblaw online grocery. PC Optimum cards earn their store bonus here."
+  },
+  {
+   "domain": "realcanadiansuperstore.ca",
+   "name": "Real Canadian Superstore",
+   "category": "grocery",
+   "mcc": "5411",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "nofrills.ca",
+   "name": "No Frills",
+   "category": "grocery",
+   "mcc": "5411",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "zehrs.ca",
+   "name": "Zehrs",
+   "category": "grocery",
+   "mcc": "5411",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "fortinos.ca",
+   "name": "Fortinos",
+   "category": "grocery",
+   "mcc": "5411",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "provigo.ca",
+   "name": "Provigo",
+   "category": "grocery",
+   "mcc": "5411",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "maxi.ca",
+   "name": "Maxi",
+   "category": "grocery",
+   "mcc": "5411",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "yourindependentgrocer.ca",
+   "name": "Your Independent Grocer",
+   "category": "grocery",
+   "mcc": "5411",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "sobeys.com",
+   "name": "Sobeys",
+   "category": "grocery",
+   "mcc": "5411",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "safeway.ca",
+   "name": "Safeway",
+   "category": "grocery",
+   "mcc": "5411",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "iga.net",
+   "name": "IGA",
+   "category": "grocery",
+   "mcc": "5411",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "voila.ca",
+   "name": "Voilà by Sobeys",
+   "category": "grocery",
+   "mcc": "5411",
+   "confidence": "high",
+   "note": "Sobeys online grocery."
+  },
+  {
+   "domain": "thriftyfoods.com",
+   "name": "Thrifty Foods",
+   "category": "grocery",
+   "mcc": "5411",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "freshco.com",
+   "name": "FreshCo",
+   "category": "grocery",
+   "mcc": "5411",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "foodland.ca",
+   "name": "Foodland",
+   "category": "grocery",
+   "mcc": "5411",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "metro.ca",
+   "name": "Metro",
+   "category": "grocery",
+   "mcc": "5411",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "foodbasics.ca",
+   "name": "Food Basics",
+   "category": "grocery",
+   "mcc": "5411",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "saveonfoods.com",
+   "name": "Save-On-Foods",
+   "category": "grocery",
+   "mcc": "5411",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "longos.com",
+   "name": "Longo's",
+   "category": "grocery",
+   "mcc": "5411",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "tntsupermarket.com",
+   "name": "T&T Supermarket",
+   "category": "grocery",
+   "mcc": "5411",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "instacart.ca",
+   "name": "Instacart",
+   "category": "grocery",
+   "mcc": "5411",
+   "confidence": "medium",
+   "note": "Usually codes as grocery, but some issuers see it as a delivery service."
+  },
+  {
+   "domain": "instacart.com",
+   "name": "Instacart",
+   "category": "grocery",
+   "mcc": "5411",
+   "confidence": "medium",
+   "note": "Usually codes as grocery, but some issuers see it as a delivery service."
+  },
+  {
+   "domain": "ocado.com",
+   "name": "Ocado",
+   "category": "grocery",
+   "mcc": "5411",
+   "confidence": "medium",
+   "note": ""
+  },
+  {
+   "domain": "walmart.ca",
+   "name": "Walmart",
+   "category": "other",
+   "mcc": "5310",
+   "confidence": "high",
+   "note": "Walmart codes as a discount store, not grocery, on most cards."
+  },
+  {
+   "domain": "costco.ca",
+   "name": "Costco",
+   "category": "warehouse_clubs",
+   "mcc": "5300",
+   "confidence": "high",
+   "note": "Costco codes as a warehouse club, not grocery.",
+   "notAccepted": [
+    "Amex"
+   ]
+  },
+  {
+   "domain": "costcobusinesscentre.ca",
+   "name": "Costco Business Centre",
+   "category": "warehouse_clubs",
+   "mcc": "5300",
+   "confidence": "high",
+   "note": "",
+   "notAccepted": [
+    "Amex"
+   ]
+  },
+  {
+   "domain": "giantiger.com",
+   "name": "Giant Tiger",
+   "category": "other",
+   "mcc": "5310",
+   "confidence": "high",
+   "note": "Discount store, not grocery."
+  },
+  {
+   "domain": "dollarama.com",
+   "name": "Dollarama",
+   "category": "other",
+   "mcc": "5331",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "amazon.ca",
+   "name": "Amazon.ca",
+   "category": "other",
+   "mcc": "5942",
+   "confidence": "medium",
+   "note": "Amazon charges as Amazon, whatever you buy, so grocery or other bonuses don't apply."
+  },
+  {
+   "domain": "amazon.com",
+   "name": "Amazon.com",
+   "category": "other",
+   "mcc": "5942",
+   "confidence": "medium",
+   "note": "US site: usually charged in USD."
+  },
+  {
+   "domain": "ebay.ca",
+   "name": "eBay",
+   "category": "other",
+   "mcc": "5999",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "etsy.com",
+   "name": "Etsy",
+   "category": "other",
+   "mcc": "5999",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "bestbuy.ca",
+   "name": "Best Buy",
+   "category": "other",
+   "mcc": "5732",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "thesource.ca",
+   "name": "The Source",
+   "category": "other",
+   "mcc": "5732",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "apple.com",
+   "name": "Apple",
+   "category": "other",
+   "mcc": "5732",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "canadiantire.ca",
+   "name": "Canadian Tire",
+   "category": "other",
+   "mcc": "5531",
+   "confidence": "high",
+   "note": "Codes as auto and home supply, not home improvement."
+  },
+  {
+   "domain": "sportchek.ca",
+   "name": "Sport Chek",
+   "category": "other",
+   "mcc": "5655",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "marks.com",
+   "name": "Mark's",
+   "category": "other",
+   "mcc": "5651",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "winners.ca",
+   "name": "Winners",
+   "category": "other",
+   "mcc": "5651",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "thebay.com",
+   "name": "Hudson's Bay",
+   "category": "other",
+   "mcc": "5311",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "simons.ca",
+   "name": "Simons",
+   "category": "other",
+   "mcc": "5311",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "indigo.ca",
+   "name": "Indigo",
+   "category": "other",
+   "mcc": "5942",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "ikea.com",
+   "name": "IKEA",
+   "category": "home_improvement",
+   "mcc": "5712",
+   "confidence": "medium",
+   "note": "Furniture store (5712). Few cards count it as home improvement."
+  },
+  {
+   "domain": "structube.com",
+   "name": "Structube",
+   "category": "other",
+   "mcc": "5712",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "wayfair.ca",
+   "name": "Wayfair",
+   "category": "other",
+   "mcc": "5712",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "lululemon.com",
+   "name": "lululemon",
+   "category": "other",
+   "mcc": "5651",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "aritzia.com",
+   "name": "Aritzia",
+   "category": "other",
+   "mcc": "5651",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "roots.com",
+   "name": "Roots",
+   "category": "other",
+   "mcc": "5651",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "sephora.com",
+   "name": "Sephora",
+   "category": "other",
+   "mcc": "5977",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "staples.ca",
+   "name": "Staples",
+   "category": "office_supplies",
+   "mcc": "5943",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "bureauengros.com",
+   "name": "Bureau en Gros",
+   "category": "office_supplies",
+   "mcc": "5943",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "homedepot.ca",
+   "name": "The Home Depot",
+   "category": "home_improvement",
+   "mcc": "5200",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "lowes.ca",
+   "name": "Lowe's",
+   "category": "home_improvement",
+   "mcc": "5200",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "rona.ca",
+   "name": "RONA",
+   "category": "home_improvement",
+   "mcc": "5211",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "homehardware.ca",
+   "name": "Home Hardware",
+   "category": "home_improvement",
+   "mcc": "5251",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "canac.ca",
+   "name": "Canac",
+   "category": "home_improvement",
+   "mcc": "5211",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "shoppersdrugmart.ca",
+   "name": "Shoppers Drug Mart",
+   "category": "drugstore",
+   "mcc": "5912",
+   "confidence": "high",
+   "note": "PC Optimum cards earn their store bonus here."
+  },
+  {
+   "domain": "pharmaprix.ca",
+   "name": "Pharmaprix",
+   "category": "drugstore",
+   "mcc": "5912",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "rexall.ca",
+   "name": "Rexall",
+   "category": "drugstore",
+   "mcc": "5912",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "londondrugs.com",
+   "name": "London Drugs",
+   "category": "drugstore",
+   "mcc": "5912",
+   "confidence": "medium",
+   "note": "Also sells electronics; still codes as a drugstore."
+  },
+  {
+   "domain": "jeancoutu.com",
+   "name": "Jean Coutu",
+   "category": "drugstore",
+   "mcc": "5912",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "well.ca",
+   "name": "Well.ca",
+   "category": "drugstore",
+   "mcc": "5912",
+   "confidence": "medium",
+   "note": ""
+  },
+  {
+   "domain": "ubereats.com",
+   "name": "Uber Eats",
+   "category": "dining",
+   "mcc": "5812",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "doordash.com",
+   "name": "DoorDash",
+   "category": "dining",
+   "mcc": "5812",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "skipthedishes.com",
+   "name": "SkipTheDishes",
+   "category": "dining",
+   "mcc": "5812",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "dominos.ca",
+   "name": "Domino's",
+   "category": "dining",
+   "mcc": "5814",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "pizzapizza.ca",
+   "name": "Pizza Pizza",
+   "category": "dining",
+   "mcc": "5814",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "timhortons.ca",
+   "name": "Tim Hortons",
+   "category": "dining",
+   "mcc": "5814",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "starbucks.ca",
+   "name": "Starbucks",
+   "category": "dining",
+   "mcc": "5814",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "mcdonalds.com",
+   "name": "McDonald's",
+   "category": "dining",
+   "mcc": "5814",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "opentable.ca",
+   "name": "OpenTable",
+   "category": "dining",
+   "mcc": "5812",
+   "confidence": "medium",
+   "note": "Deposits are charged by the restaurant."
+  },
+  {
+   "domain": "uber.com",
+   "name": "Uber",
+   "category": "transit_rideshare",
+   "mcc": "4121",
+   "confidence": "high",
+   "note": "Rides. Uber Eats orders are on ubereats.com."
+  },
+  {
+   "domain": "lyft.com",
+   "name": "Lyft",
+   "category": "transit_rideshare",
+   "mcc": "4121",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "prestocard.ca",
+   "name": "PRESTO",
+   "category": "transit_rideshare",
+   "mcc": "4111",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "viarail.ca",
+   "name": "VIA Rail",
+   "category": "transit_rideshare",
+   "mcc": "4112",
+   "confidence": "high",
+   "note": "Some cards count rail as travel, not transit."
+  },
+  {
+   "domain": "translink.ca",
+   "name": "TransLink",
+   "category": "transit_rideshare",
+   "mcc": "4111",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "stm.info",
+   "name": "STM",
+   "category": "transit_rideshare",
+   "mcc": "4111",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "aircanada.com",
+   "name": "Air Canada",
+   "category": "travel",
+   "mcc": "3009",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "westjet.com",
+   "name": "WestJet",
+   "category": "travel",
+   "mcc": "4511",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "flyporter.com",
+   "name": "Porter Airlines",
+   "category": "travel",
+   "mcc": "4511",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "flair.com",
+   "name": "Flair Airlines",
+   "category": "travel",
+   "mcc": "4511",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "aircanadavacations.com",
+   "name": "Air Canada Vacations",
+   "category": "travel",
+   "mcc": "4722",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "expedia.ca",
+   "name": "Expedia",
+   "category": "travel",
+   "mcc": "4722",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "booking.com",
+   "name": "Booking.com",
+   "category": "travel",
+   "mcc": "7011",
+   "confidence": "medium",
+   "note": "Many bookings are charged by the hotel itself, at check-in."
+  },
+  {
+   "domain": "hotels.com",
+   "name": "Hotels.com",
+   "category": "travel",
+   "mcc": "4722",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "airbnb.ca",
+   "name": "Airbnb",
+   "category": "travel",
+   "mcc": "7011",
+   "confidence": "medium",
+   "note": ""
+  },
+  {
+   "domain": "airbnb.com",
+   "name": "Airbnb",
+   "category": "travel",
+   "mcc": "7011",
+   "confidence": "medium",
+   "note": ""
+  },
+  {
+   "domain": "marriott.com",
+   "name": "Marriott",
+   "category": "travel",
+   "mcc": "7011",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "hilton.com",
+   "name": "Hilton",
+   "category": "travel",
+   "mcc": "7011",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "hyatt.com",
+   "name": "Hyatt",
+   "category": "travel",
+   "mcc": "7011",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "fairmont.com",
+   "name": "Fairmont",
+   "category": "travel",
+   "mcc": "7011",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "enterprise.ca",
+   "name": "Enterprise",
+   "category": "travel",
+   "mcc": "7512",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "avis.ca",
+   "name": "Avis",
+   "category": "travel",
+   "mcc": "7512",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "budget.ca",
+   "name": "Budget",
+   "category": "travel",
+   "mcc": "7512",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "hertz.ca",
+   "name": "Hertz",
+   "category": "travel",
+   "mcc": "7512",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "aeroplan.com",
+   "name": "Aeroplan",
+   "category": "travel",
+   "mcc": "4722",
+   "confidence": "medium",
+   "note": ""
+  },
+  {
+   "domain": "petro-canada.ca",
+   "name": "Petro-Canada",
+   "category": "gas_ev",
+   "mcc": "5541",
+   "confidence": "medium",
+   "note": "Online purchases here are often gift cards, which may not earn the gas rate."
+  },
+  {
+   "domain": "flo.com",
+   "name": "FLO",
+   "category": "gas_ev",
+   "mcc": "5552",
+   "confidence": "high",
+   "note": "EV charging."
+  },
+  {
+   "domain": "netflix.com",
+   "name": "Netflix",
+   "category": "streaming_digital",
+   "mcc": "4899",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "spotify.com",
+   "name": "Spotify",
+   "category": "streaming_digital",
+   "mcc": "5815",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "disneyplus.com",
+   "name": "Disney+",
+   "category": "streaming_digital",
+   "mcc": "4899",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "crave.ca",
+   "name": "Crave",
+   "category": "streaming_digital",
+   "mcc": "4899",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "primevideo.com",
+   "name": "Prime Video",
+   "category": "streaming_digital",
+   "mcc": "4899",
+   "confidence": "medium",
+   "note": ""
+  },
+  {
+   "domain": "youtube.com",
+   "name": "YouTube Premium",
+   "category": "streaming_digital",
+   "mcc": "5815",
+   "confidence": "medium",
+   "note": ""
+  },
+  {
+   "domain": "audible.ca",
+   "name": "Audible",
+   "category": "streaming_digital",
+   "mcc": "5815",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "store.steampowered.com",
+   "name": "Steam",
+   "category": "streaming_digital",
+   "mcc": "5816",
+   "confidence": "medium",
+   "note": "Some cards count games but not all digital goods."
+  },
+  {
+   "domain": "playstation.com",
+   "name": "PlayStation Store",
+   "category": "streaming_digital",
+   "mcc": "5816",
+   "confidence": "medium",
+   "note": ""
+  },
+  {
+   "domain": "cineplex.com",
+   "name": "Cineplex",
+   "category": "entertainment",
+   "mcc": "7832",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "ticketmaster.ca",
+   "name": "Ticketmaster",
+   "category": "entertainment",
+   "mcc": "7922",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "livenation.com",
+   "name": "Live Nation",
+   "category": "entertainment",
+   "mcc": "7922",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "stubhub.ca",
+   "name": "StubHub",
+   "category": "entertainment",
+   "mcc": "7999",
+   "confidence": "medium",
+   "note": ""
+  },
+  {
+   "domain": "eventbrite.ca",
+   "name": "Eventbrite",
+   "category": "entertainment",
+   "mcc": "7999",
+   "confidence": "medium",
+   "note": ""
+  },
+  {
+   "domain": "mlb.com",
+   "name": "MLB tickets",
+   "category": "entertainment",
+   "mcc": "7941",
+   "confidence": "medium",
+   "note": ""
+  },
+  {
+   "domain": "nhl.com",
+   "name": "NHL",
+   "category": "entertainment",
+   "mcc": "7941",
+   "confidence": "medium",
+   "note": ""
+  },
+  {
+   "domain": "lcbo.com",
+   "name": "LCBO",
+   "category": "liquor",
+   "mcc": "5921",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "saq.com",
+   "name": "SAQ",
+   "category": "liquor",
+   "mcc": "5921",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "bcliquorstores.com",
+   "name": "BC Liquor Stores",
+   "category": "liquor",
+   "mcc": "5921",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "beerstore.ca",
+   "name": "The Beer Store",
+   "category": "liquor",
+   "mcc": "5921",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "rogers.com",
+   "name": "Rogers",
+   "category": "recurring_bills",
+   "mcc": "4814",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "bell.ca",
+   "name": "Bell",
+   "category": "recurring_bills",
+   "mcc": "4814",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "telus.com",
+   "name": "TELUS",
+   "category": "recurring_bills",
+   "mcc": "4814",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "fido.ca",
+   "name": "Fido",
+   "category": "recurring_bills",
+   "mcc": "4814",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "koodomobile.com",
+   "name": "Koodo",
+   "category": "recurring_bills",
+   "mcc": "4814",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "virginplus.ca",
+   "name": "Virgin Plus",
+   "category": "recurring_bills",
+   "mcc": "4814",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "freedommobile.ca",
+   "name": "Freedom Mobile",
+   "category": "recurring_bills",
+   "mcc": "4814",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "videotron.com",
+   "name": "Vidéotron",
+   "category": "recurring_bills",
+   "mcc": "4814",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "hydroone.com",
+   "name": "Hydro One",
+   "category": "recurring_bills",
+   "mcc": "4900",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "hydroquebec.com",
+   "name": "Hydro-Québec",
+   "category": "recurring_bills",
+   "mcc": "4900",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "domain": "enbridgegas.com",
+   "name": "Enbridge Gas",
+   "category": "recurring_bills",
+   "mcc": "4900",
+   "confidence": "high",
+   "note": ""
+  }
+ ]
+}

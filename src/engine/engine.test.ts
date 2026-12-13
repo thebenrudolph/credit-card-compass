@@ -207,3 +207,25 @@ describe("helpers", () => {
     expect(rows.map((r) => r.best?.card.id)).toEqual([COBALT, COBALT, WS]);
   });
 });
+
+describe("network acceptance", () => {
+  it("sets Amex aside where the store doesn't take it (Costco)", () => {
+    const r = recommend(BEN, { total: 200, category: "warehouse_clubs", notAccepted: ["Amex"] }, cat, bench, WS);
+    expect(r.ranked.map((x) => x.card.id)).not.toContain(COBALT);
+    expect(r.notAccepted.map((x) => x.card.id)).toEqual([COBALT]);
+    expect(r.best?.card.network).not.toBe("Amex");
+  });
+
+  it("matches networks case-insensitively and keeps everyone when nothing is blocked", () => {
+    expect(recommend(BEN, { total: 50, category: "grocery", notAccepted: ["amex"] }, cat, bench, WS).notAccepted).toHaveLength(1);
+    const r = recommend(BEN, { total: 50, category: "grocery" }, cat, bench, WS);
+    expect(r.notAccepted).toHaveLength(0);
+    expect(r.ranked).toHaveLength(3);
+  });
+
+  it("has no best card when every wallet card is blocked", () => {
+    const r = recommend([COBALT, SCOTIA_GOLD], { total: 50, category: "other", notAccepted: ["Amex"] }, cat, bench);
+    expect(r.best).toBeNull();
+    expect(r.notAccepted).toHaveLength(2);
+  });
+});

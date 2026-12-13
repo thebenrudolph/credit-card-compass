@@ -104,10 +104,13 @@ export function recommend(
       if (a.card.fxFeePct !== b.card.fxFeePct) return a.card.fxFeePct - b.card.fxFeePct;
       return a.card.name.localeCompare(b.card.name);
     });
-  const best = ranked[0] ?? null;
-  const defaultEarn = ranked.find((r) => r.card.id === defaultCardId) ?? null;
+  const blocked = new Set((purchase.notAccepted ?? []).map((n) => n.toLowerCase()));
+  const isBlocked = (r: CardEarn) => blocked.has(r.card.network.toLowerCase());
+  const usable = ranked.filter((r) => !isBlocked(r));
+  const best = usable[0] ?? null;
+  const defaultEarn = usable.find((r) => r.card.id === defaultCardId) ?? null;
   const uplift = best && defaultEarn && best !== defaultEarn ? best.earn - defaultEarn.earn : 0;
-  return { ranked, best, defaultEarn, uplift };
+  return { ranked: usable, best, defaultEarn, uplift, notAccepted: ranked.filter(isBlocked) };
 }
 
 /** Quiet mode (PRD R6): nudge only when switching earns at least $1 or 1 point of % more. */

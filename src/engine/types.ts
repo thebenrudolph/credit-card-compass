@@ -83,6 +83,8 @@ export interface Purchase {
   domain?: string;
   /** ISO currency of the page. Anything but CAD adds the card's FX fee. */
   currency?: string;
+  /** Card networks the store doesn't take (e.g. ["Amex"] at Costco). Those cards are set aside. */
+  notAccepted?: string[];
 }
 
 export type RateSource = "category" | "merchant" | "online";
@@ -122,4 +124,6 @@ export interface Recommendation {
   defaultEarn: CardEarn | null;
   /** best.earn minus the default card's earn; 0 when best is the default or none is set. */
   uplift: number;
+  /** Wallet cards on a network this store doesn't take, ranked the same way but never picked. */
+  notAccepted: CardEarn[];
 }

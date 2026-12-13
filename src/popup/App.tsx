@@ -1,10 +1,11 @@
 /**
  * Credit Card Compass popup: six screens ported from the HTML prototype.
- * Phase 2: on open, the popup reads the active tab (domain, cart total, currency). The user
- * picks the category once per site and it is remembered on this device. Phase 3 adds
- * category detection. Without a readable page, the user picks category and amount by hand.
+ * On open, the popup reads the active tab (domain, cart total, currency) and predicts the
+ * category: the user's saved pick, then the curated merchant map, then page signals. It asks
+ * only when it isn't sure. Without a readable page, the user picks category and amount by hand.
  */
 import { useEffect, useMemo, useState } from "react";
+import { detect, type Confidence } from "../detect/detect";
 import { recommend } from "../engine/engine";
 import type { Card, CardEarn, CategoryId, Preset } from "../engine/types";
 import { DEFAULT_STATE, loadState, saveState, type SavedState } from "../storage";
@@ -39,6 +40,15 @@ interface Purchase {
   totalRead: boolean;
   /** True when this site's category was saved earlier or just now. */
   saved: boolean;
+  confidence: Confidence;
+  /** Where the category came from: saved, map, signals, fallback, or "user" once they pick. */
+  source: string;
+  /** Plain-language note from the merchant map, e.g. why Walmart isn't grocery. */
+  note: string;
+  /** Card networks the store doesn't take. */
+  notAccepted: string[];
+  /** "subtotal" when only a pre-tax subtotal was on the page. */
+  totalKind: "total" | "subtotal" | null;
 }
 
 interface Session {
@@ -47,33 +57,51 @@ interface Session {
   totalRead: boolean;
   currency: string;
   saved: boolean;
-  /** True once the user has seen the category check for this page. */
+  /** True once the user has seen the category check for this page, or detection was sure. */
   asked: boolean;
+  confidence: Confidence;
+  source: string;
+  note: string;
+  notAccepted: string[];
+  totalKind: "total" | "subtotal" | null;
 }
+
+const BLANK: Session = {
+  category: "other", total: 100, totalRead: false, currency: "CAD", saved: false, asked: false,
+  confidence: "low", source: "fallback", note: "", notAccepted: [], totalKind: null,
+};
 
 export function App() {
   const [state, setState] = useState<SavedState | null>(null);
   const [page, setPage] = useState<PageContext | null>(null);
-  const [session, setSession] = useState<Session>({ category: "other", total: 100, totalRead: false, currency: "CAD", saved: false, asked: false });
+  const [session, setSession] = useState<Session>(BLANK);
   const [screen, setScreen] = useState<Screen>("welcome");
 
   useEffect(() => {
     Promise.all([loadState(), readActiveTab().catch(() => null)]).then(([s, p]) => {
       setState(s);
-      setPage(p);
       if (p) {
-        const saved = s.overrides[p.domain];
+        const d = detect({ hostname: p.hostname, domain: p.domain, siteKey: p.key, facts: p.facts, overrides: s.overrides });
+        // The merchant map's name ("Walmart") reads better than a bare domain.
+        setPage(d.merchant ? { ...p, name: d.merchant.name } : p);
         const total = p.facts?.total ?? null;
+        const sure = d.confidence !== "low";
         setSession({
-          category: saved ?? "other",
+          category: d.category,
           total: total ?? 100,
           totalRead: total !== null,
           currency: p.facts?.currency ?? "CAD",
-          saved: !!saved,
-          asked: !!saved,
+          saved: d.source === "saved",
+          asked: sure,
+          confidence: d.confidence,
+          source: d.source,
+          note: d.note,
+          notAccepted: d.notAccepted,
+          totalKind: total !== null ? p.facts?.totalKind ?? "total" : null,
         });
-        setScreen(!s.wallet.length ? "empty" : saved ? "recommend" : "confirm");
+        setScreen(!s.wallet.length ? "empty" : sure ? "recommend" : "confirm");
       } else {
+        setPage(null);
         setSession((x) => ({ ...x, category: s.lastCategory, total: s.lastTotal }));
         setScreen(s.wallet.length ? "recommend" : "welcome");
       }
@@ -102,8 +130,8 @@ export function App() {
   };
   const rememberCategory = () => {
     if (!page) return;
-    update({ overrides: { ...state.overrides, [page.domain]: session.category } });
-    setSession((x) => ({ ...x, saved: true }));
+    update({ overrides: { ...state.overrides, [page.key]: session.category } });
+    setSession((x) => ({ ...x, saved: true, source: "saved", confidence: "high" }));
   };
 
   const go = (s: Screen) => {
@@ -239,10 +267,10 @@ function useRanking(state: SavedState, p: Purchase, category: CategoryId = p.cat
   return useMemo(
     () => recommend(
       state.wallet,
-      { total: p.total, category, domain: p.page?.domain, currency: p.currency },
+      { total: p.total, category, domain: p.page?.domain, currency: p.currency, notAccepted: p.notAccepted },
       catalogue, state.values, state.defaultCard,
     ),
-    [state.wallet, p.total, category, p.page, p.currency, state.values, state.defaultCard],
+    [state.wallet, p.total, category, p.page, p.currency, p.notAccepted, state.values, state.defaultCard],
   );
 }
 
@@ -261,7 +289,7 @@ function PurchaseRow({ purchase, setPurchase, go }: Pick<ScreenProps, "purchase"
         <CategoryDot id={purchase.category} className="cat" />
         <button type="button" className="m pick-cat" onClick={() => go("confirm")}>
           <b>{page ? page.name : k.name}{" "}
-            {page && <span className={`conf ${purchase.saved ? "high" : "medium"}`}>{purchase.saved ? "Saved" : "Your pick"}</span>}
+            {page && <ConfidenceBadge purchase={purchase} />}
           </b>
           <span>{page ? `${k.name} · Change` : "Change category"}</span>
         </button>
@@ -277,6 +305,10 @@ function PurchaseRow({ purchase, setPurchase, go }: Pick<ScreenProps, "purchase"
             onKeyDown={(e) => { if (e.key === "Enter") commit((e.target as HTMLInputElement).value); }} />
         </label>
       </div>
+      {page && purchase.note && purchase.source === "map" && <p className="fine note">{purchase.note}</p>}
+      {purchase.totalRead && purchase.totalKind === "subtotal" && (
+        <p className="fine note">Using the subtotal: tax and shipping aren't included yet.</p>
+      )}
       {page && !purchase.totalRead && (
         <p className="fine note">{page.facts ? "Couldn't find the cart total on this page." : "This page can't be read."} Check the amount.</p>
       )}
@@ -285,6 +317,16 @@ function PurchaseRow({ purchase, setPurchase, go }: Pick<ScreenProps, "purchase"
       )}
     </>
   );
+}
+
+function ConfidenceBadge({ purchase }: { purchase: Purchase }) {
+  const [cls, label] =
+    purchase.saved ? ["high", "Saved"]
+    : purchase.source === "user" ? ["medium", "Your pick"]
+    : purchase.confidence === "high" ? ["high", "Matched"]
+    : purchase.confidence === "medium" ? ["medium", "Likely"]
+    : ["low", "Guess"];
+  return <span className={`conf ${cls}`}>{label}</span>;
 }
 
 function Recommend({ state, go, purchase, setPurchase }: ScreenProps) {
@@ -317,6 +359,19 @@ function Recommend({ state, go, purchase, setPurchase }: ScreenProps) {
             </li>
           ))}
         </ol>
+        {rec.notAccepted.length > 0 && (
+          <>
+            <h3 className="label">Not accepted here</h3>
+            <ol className="ranked off">
+              {rec.notAccepted.map((x) => (
+                <li key={x.card.id}>
+                  <Art card={x.card} />
+                  <div className="meta"><b>{x.card.short}</b><span>{purchase.page?.name ?? "This store"} doesn't take {x.card.network}</span></div>
+                </li>
+              ))}
+            </ol>
+          </>
+        )}
         <p className="fine estimate">Estimate. Rewards data checked {dataDateLabel}. Final category is set by the store's bank.</p>
       </div>
       <footer className="actions split">
@@ -358,12 +413,13 @@ function CategoryPick({ state, go, purchase, setPurchase, rememberCategory }: Sc
       <header className="bar">
         <button className="icon-btn" onClick={done} aria-label="Back"><Icon name="back" /></button>
         <h2>{page ? page.domain : "What are you buying?"}</h2>
-        {page && !purchase.saved && <span className="conf low">New site</span>}
+        {page && !purchase.saved && purchase.confidence === "low" && <span className="conf low">New site</span>}
       </header>
       <div className="body">
         <div className="ask">
           <p className="q">{page ? <>What are you buying on <b>{page.name}</b>?</> : "Pick the closest category"}</p>
           <p className="why">
+            {page && purchase.confidence === "low" && purchase.source === "signals" && <>Looks like <b>{CATEGORY_UI[purchase.category].name}</b>, but we're not sure. </>}
             {page
               ? "Pick the closest category. Stores set the real one with their bank, so this is our best match."
               : "Stores set the real category with their bank, so this is our best match."}
@@ -373,7 +429,7 @@ function CategoryPick({ state, go, purchase, setPurchase, rememberCategory }: Sc
         <div className="cat-grid" role="radiogroup" aria-label="Category">
           {PICKABLE.map((id) => (
             <button type="button" role="radio" key={id} aria-checked={id === purchase.category}
-              onClick={() => setPurchase({ category: id, saved: false })}>
+              onClick={() => setPurchase({ category: id, saved: false, source: "user" })}>
               <CategoryDot id={id} className="dot" />{CATEGORY_UI[id].name}
             </button>
           ))}
