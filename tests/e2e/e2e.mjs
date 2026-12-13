@@ -29,6 +29,7 @@ const port = server.address().port;
 const hosts = ["www.pcexpress.ca", "www.walmart.ca", "www.costco.ca", "www.lcbo.com", "www.tentree.ca", "www.mlb.com", "www.example-store.com"];
 
 const ctx = await chromium.launchPersistentContext(mkdtempSync(join(tmpdir(), "ccc-profile-")), {
+  // Needs Chrome for Testing or Chromium: branded Chrome ignores --load-extension.
   executablePath: process.env.CHROME ?? "/usr/bin/google-chrome",
   headless: true,
   args: ["--headless=new", "--no-sandbox", "--no-proxy-server", `--disable-extensions-except=${dist}`, `--load-extension=${dist}`,
