@@ -6,7 +6,7 @@
  */
 import { useEffect, useMemo, useState } from "react";
 import { detect, type Confidence } from "../detect/detect";
-import { recommend } from "../engine/engine";
+import { bestByCategory, recommend, worthSwitching } from "../engine/engine";
 import type { Card, CardEarn, CategoryId, Preset } from "../engine/types";
 import { DEFAULT_STATE, loadState, saveState, type SavedState } from "../storage";
 import { catalogue, CATEGORY_UI, dataDateLabel, FIXED_PROGRAMS, money, PICKABLE } from "./data";
@@ -14,7 +14,7 @@ import { Icon, Logo, Sprite } from "./icons";
 import { readActiveTab, type PageContext } from "./page";
 import { rateLabel, reasonText } from "./reason";
 
-type Screen = "welcome" | "wallet" | "recommend" | "confirm" | "settings" | "empty";
+type Screen = "welcome" | "wallet" | "preview" | "recommend" | "confirm" | "settings" | "empty";
 
 const cardById = new Map(catalogue.cards.map((c) => [c.id, c]));
 const CURRENCIES = ["CAD", "USD", "EUR", "GBP"];
@@ -146,6 +146,7 @@ export function App() {
       <Sprite />
       {screen === "welcome" && <Welcome go={go} />}
       {screen === "wallet" && <Wallet {...props} />}
+      {screen === "preview" && <Preview {...props} />}
       {screen === "recommend" && <Recommend {...props} />}
       {screen === "confirm" && <CategoryPick {...props} rememberCategory={rememberCategory} />}
       {screen === "settings" && <Settings {...props} />}
@@ -187,7 +188,7 @@ function Welcome({ go }: { go: (s: Screen) => void }) {
 }
 
 /* ---------- 2. Wallet ---------- */
-function Wallet({ state, update, go }: ScreenProps) {
+function Wallet({ state, update, go, purchase }: ScreenProps) {
   const [issuer, setIssuer] = useState("All");
   const [query, setQuery] = useState("");
   const pool = useMemo(
@@ -256,7 +257,7 @@ function Wallet({ state, update, go }: ScreenProps) {
         </ul>
       </div>
       <footer className="actions">
-        <button className="btn primary" disabled={state.wallet.length === 0} onClick={() => go("recommend")}>Continue</button>
+        <button className="btn primary" disabled={state.wallet.length === 0} onClick={() => go(purchase.page ? "recommend" : "preview")}>Continue</button>
       </footer>
     </section>
   );
@@ -333,7 +334,10 @@ function Recommend({ state, go, purchase, setPurchase }: ScreenProps) {
   const [used, setUsed] = useState(false);
   const rec = useRanking(state, purchase);
   const { best, defaultEarn, uplift } = rec;
-  const rest = rec.ranked.slice(1);
+  // Quiet mode (PRD R6): when switching gains under $1 and under 1 point, keep the default card.
+  const stay = state.quiet && !!best && !!defaultEarn && best !== defaultEarn && !worthSwitching(rec, purchase.total);
+  const hero = stay ? defaultEarn : best;
+  const rest = rec.ranked.filter((x) => x !== hero);
 
   return (
     <section className="screen on" id="recommend">
@@ -345,7 +349,7 @@ function Recommend({ state, go, purchase, setPurchase }: ScreenProps) {
       </header>
       <div className="body">
         <PurchaseRow purchase={purchase} setPurchase={setPurchase} go={go} />
-        {best && <BestCard best={best} defaultEarn={defaultEarn} uplift={uplift} />}
+        {hero && <BestCard best={hero} defaultEarn={defaultEarn} uplift={stay ? 0 : uplift} quietOver={stay ? best : null} />}
         {rest.length > 0 && <h3 className="label">Your other cards</h3>}
         <ol className="ranked">
           {rest.map((x) => (
@@ -373,6 +377,7 @@ function Recommend({ state, go, purchase, setPurchase }: ScreenProps) {
           </>
         )}
         <p className="fine estimate">Estimate. Rewards data checked {dataDateLabel}. Final category is set by the store's bank.</p>
+        <ReportProblem state={state} purchase={purchase} ranked={rec.ranked} />
       </div>
       <footer className="actions split">
         <button className="btn ghost" onClick={() => go("confirm")}>Wrong category?</button>
@@ -382,10 +387,14 @@ function Recommend({ state, go, purchase, setPurchase }: ScreenProps) {
   );
 }
 
-function BestCard({ best, defaultEarn, uplift }: { best: CardEarn; defaultEarn: CardEarn | null; uplift: number }) {
+function BestCard({ best, defaultEarn, uplift, quietOver }: {
+  best: CardEarn; defaultEarn: CardEarn | null; uplift: number;
+  /** Quiet mode: the slightly better card the user can skip. */
+  quietOver?: CardEarn | null;
+}) {
   return (
     <article className="best">
-      <div className="top"><Art card={best.card} large /><div><span className="k">Use this card</span><b>{best.card.short}</b></div></div>
+      <div className="top"><Art card={best.card} large /><div><span className="k">{quietOver ? "Your default is fine" : "Use this card"}</span><b>{best.card.short}</b></div></div>
       <div className="earn">
         <span className="big">{money(best.earn)}</span>
         <span className="rate">estimated back<b>{best.pct.toFixed(1)}% value</b></span>
@@ -394,7 +403,67 @@ function BestCard({ best, defaultEarn, uplift }: { best: CardEarn; defaultEarn: 
       {defaultEarn && uplift > 0.005 && (
         <div className="uplift"><Icon name="check" />{money(uplift)} more than your {defaultEarn.card.short}</div>
       )}
+      {quietOver && (
+        <div className="uplift quiet">{quietOver.card.short} earns only {money(quietOver.earn - best.earn)} more here. Not worth switching.</div>
+      )}
     </article>
+  );
+}
+
+/** Alpha feedback: copies what the popup saw and ranked, so a tester can paste it into a message. */
+function ReportProblem({ state, purchase, ranked }: { state: SavedState; purchase: Purchase; ranked: CardEarn[] }) {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    const details = {
+      version: typeof chrome !== "undefined" && chrome.runtime?.getManifest ? chrome.runtime.getManifest().version : "dev",
+      data: catalogue.dataDate,
+      site: purchase.page?.hostname ?? null,
+      category: purchase.category,
+      source: purchase.source,
+      confidence: purchase.confidence,
+      total: purchase.total,
+      totalRead: purchase.totalRead,
+      totalKind: purchase.totalKind,
+      currency: purchase.currency,
+      preset: state.values.preset,
+      ranking: ranked.map((x) => `${x.card.id} ${money(x.earn)} (${x.reason.source} ${x.reason.multiplier}x @ ${x.reason.cpp}c)`),
+    };
+    // Site hostname only: never the page path, cart contents or anything typed on the page.
+    await navigator.clipboard.writeText("Credit Card Compass report\n" + JSON.stringify(details, null, 2));
+    setCopied(true);
+  };
+  return (
+    <p className="fine report">
+      <button type="button" className="linkish" onClick={copy}>{copied ? "Copied. Paste it in your message to Ben." : "Wrong card? Copy details to report it"}</button>
+    </p>
+  );
+}
+
+/* ---------- Onboarding preview: best card for each category ---------- */
+function Preview({ state, go }: ScreenProps) {
+  const rows = useMemo(() => bestByCategory(state.wallet, catalogue, state.values, PICKABLE), [state.wallet, state.values]);
+  return (
+    <section className="screen on" id="preview">
+      <header className="bar">
+        <button className="icon-btn" onClick={() => go("wallet")} aria-label="Back"><Icon name="back" /></button>
+        <h2>Your wallet at a glance</h2>
+      </header>
+      <div className="body">
+        <p className="lede">The card that earns the most in each category, per $100 spent. At checkout, click the Compass icon or press Alt+Shift+C.</p>
+        <ol className="ranked glance">
+          {rows.map(({ category, best }) => best && (
+            <li key={category}>
+              <CategoryDot id={category} className="dot" />
+              <div className="meta"><b>{CATEGORY_UI[category].name}</b><span>{best.card.short}</span></div>
+              <div className="v">{money(best.earn)}<small>{best.pct.toFixed(1)}%</small></div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <footer className="actions">
+        <button className="btn primary" onClick={() => go("recommend")}>Done</button>
+      </footer>
+    </section>
   );
 }
 
