@@ -89,12 +89,13 @@ await sw.evaluate(() => chrome.storage.local.set({ "ccc:state:v1": {
   wallet: ["american-express-cobalt-card", "pc-world-elite-mastercard", "wealthsimple-visa-infinite-card"],
   defaultCard: "wealthsimple-visa-infinite-card", quiet: true } }));
 
-await test("PC Express: matched grocery, reads $16.56, Cobalt wins", async () => {
+await test("PC Express: Loblaw store, no Amex, PC World Elite wins", async () => {
   const p = await onShop(`${W("www.pcexpress.ca")}/grocery-delivery.html`);
   assert.equal(await screen(p), "recommend");
   assert.match(await text(p, ".merchant .m"), /PC Express.*Matched.*Grocery/);
   assert.equal(await p.inputValue(".amount input"), "16.56");
-  assert.match(await text(p, ".best .top"), /Cobalt/);
+  assert.match(await text(p, ".best .top"), /PC World Elite/);
+  assert.match(await text(p, ".ranked.off"), /Cobalt.*doesn't take Amex/);
   await shot(p, "pcexpress");
 });
 
