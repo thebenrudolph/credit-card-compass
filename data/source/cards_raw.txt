@@ -1,0 +1,164 @@
+# slug|name|issuer|network|program|fee|first_year_fee|biz|earn  (earn: cat:rate[capnote]; @Merchant:rate)
+cibc-aerogold-visa-card-for-business|CIBC Aeroplan Visa Business Card|CIBC|Visa|aeroplan|180|0|1|all:1;@Air Canada:2;trn:1.5;din:1.5;tel:1.5;tvl:1.5;@Hyatt:1.5
+marriott-bonvoy-business-american-express-card|Marriott Bonvoy Business American Express Card|American Express|Amex|marriott|150||1|all:2;@Marriott Bonvoy hotels:5;tvl:3;gas:3;din:3
+scotiabank-passport-visa-infinite-privilege-card|Scotiabank Passport Visa Infinite Privilege Card|Scotiabank|Visa|scene|599||0|all:1;tvl:3;din:2;ent:2;@Scene+ Travel hotels and car rentals:6
+capital-one-quicksilver-world-elite-mastercard|Capital One Quicksilver World Elite Mastercard|Capital One|Mastercard|cash|0||0|all:1;gro:3;gas:3
+mbna-rewards-platinum-plus-mastercard|MBNA Rewards Platinum Plus Mastercard|MBNA|Mastercard|mbna|0||0|all:1;str:2;din:2;tel:2;gro:2;rec:2
+td-aeroplan-visa-infinite-card|TD Aeroplan Visa Infinite Card|TD|Visa|aeroplan|139|0|0|all:1;gas:1.5[cap $80,000/yr combined, then 1];gro:1.5[cap $80,000/yr combined, then 1];@Air Canada:1.5[cap $80,000/yr combined, then 1]
+cibc-aero-platinum-visa-card-for-students|CIBC Aeroplan Visa Card for Students|CIBC|Visa|aeroplan|0||0|all:0.67;gas:1;gro:1;@Air Canada:1
+american-express-business-platinum-card|Business Platinum Card from American Express|American Express|Amex|amex_mr|799||1|all:1.25
+cibc-dividend-platinum-visa-card|CIBC Dividend Platinum Visa Card|CIBC|Visa|cash|99|0|0|all:1;@CIBC by Expedia:2;gas:3[cap $20,000/yr combined, then 1%];gro:3[cap $20,000/yr combined, then 1%];rec:2[cap $30,000/yr total, then 1%];din:2[cap $30,000/yr total, then 1%];trn:2[cap $30,000/yr total, then 1%]
+td-first-class-travel-visa-infinite-card|TD First Class Travel Visa Infinite Card|TD|Visa|td|139|0|0|all:2;gro:6[cap $25,000/yr, then 2];din:6[cap $25,000/yr, then 2];trn:6[cap $25,000/yr, then 2];rec:4[cap $25,000/yr, then 2];str:4[cap $25,000/yr, then 2];@Expedia for TD:8
+cibc-aventura-visa-infinite-card|CIBC Aventura Visa Infinite Card|CIBC|Visa|aventura|139|0|0|all:1;@CIBC Rewards Centre travel:2;drg:1.5;gro:1.5;gas:1.5
+scotiabank-platinum-american-express|Scotiabank Platinum American Express Card|Scotiabank|Amex|scene|399||0|@Scene+ Travel hotels and car rentals:5;all:2
+cibc-aeroplan-visa-infinite-card|CIBC Aeroplan Visa Infinite Card|CIBC|Visa|aeroplan|139|0|0|all:1;gas:1.5;gro:1.5;@Air Canada:1.5
+td-aeroplan-visa-infinite-privilege-card|TD Aeroplan Visa Infinite Privilege Card|TD|Visa|aeroplan|599||0|all:1.25;@Air Canada:2;din:1.5;gro:1.5;tvl:1.5;trn:1.5;gas:1.5
+tangerine-rewards-world-elite-mastercard|Tangerine Rewards World Elite Mastercard|Tangerine|Mastercard|scene|120||0|all:1;gro:1.5;gas:1.5;rec:1.5
+td-cash-back-visa-infinite-card|TD Cash Back Visa Infinite Card|TD|Visa|cash|139|0|0|all:1;rec:3[cap $15,000/yr, then 1%];gro:3[cap $15,000/yr, then 1%];gas:3[cap $15,000/yr, then 1%];trn:3[cap $15,000/yr, then 1%];str:3[cap $15,000/yr, then 1%]
+cibc-costco-mastercard-for-business|CIBC Costco Business Mastercard|CIBC|Mastercard|cash|0||1|all:1;din:3;@Costco gas stations:3;@Costcobusinesscentre.ca:2
+cibc-aero-platinum-visa-card|CIBC Aeroplan Visa Card|CIBC|Visa|aeroplan|0||0|all:0.67;gas:1;gro:1;@Air Canada:1
+td-aeroplan-visa-platinum-card|TD Aeroplan Visa Platinum Card|TD|Visa|aeroplan|89|0|0|all:0.67;gas:1;@Air Canada:1;gro:1
+desjardins-bonus-visa-card|Desjardins Bonus Visa Card|Desjardins|Visa|bonusdollars|0||0|all:0.5;rec:2;trn:2;ent:2;din:2
+neo-secured-world-mastercard-shop|Neo Secured World Mastercard - Shop & Dine|Neo Financial|Mastercard|cash|120||0|all:0.5;off:2;onl:2;din:2
+pc-mastercard|PC Mastercard|PC Financial|Mastercard|pc_optimum|0||0|all:10;@Loblaw banner grocery stores:10;@Shoppers Drug Mart / Pharmaprix:25;@Esso / Mobil fuel (30 pts per litre):20
+desjardins-odyssey-gold-visa-card|Desjardins Odyssey Gold Visa Card|Desjardins|Visa|bonusdollars|110||0|all:0.65;rec:2;tvl:2;din:2;trn:2;ent:2
+triangle-world-elite-mastercard|Triangle World Elite Mastercard|Canadian Tire Bank|Mastercard|triangle|0||0|all:0.8;@Canadian Tire / Sport Chek / Mark's:4;gro:3
+scotia-momentum-for-business-visa-card|Scotia Momentum for business Visa Card|Scotiabank|Visa|cash|79||1|all:1;off:3[cap $40,000/yr combined, then 1%];din:3[cap $40,000/yr combined, then 1%];gas:3[cap $40,000/yr combined, then 1%];rec:3[cap $40,000/yr combined, then 1%]
+neo-secured-world-mastercard-everywhere|Neo Secured World Mastercard - Everywhere|Neo Financial|Mastercard|cash|120||0|all:1
+american-express-aeroplan-card|American Express Aeroplan Card|American Express|Amex|aeroplan|120||0|all:1;@Air Canada:2;din:1.5;@Hyatt:1.5
+mastercard-rewards-amazon-qc|Amazon.ca Rewards Mastercard|MBNA|Mastercard|cash|0||0|all:1
+cibc-adapta-mastercard|CIBC Adapta Mastercard|CIBC|Mastercard|adapta|0||0|all:1;top3:1.5;@CIBC by Expedia:2
+simplycash-preferred-from-american-express|SimplyCash Preferred Card from American Express|American Express|Amex|cash|119.88||0|all:2;gro:4[cap $30,000/yr combined, then 2%];gas:4[cap $30,000/yr combined, then 2%]
+scotiabank-passport-visa-infinite-card|Scotiabank Passport Visa Infinite+ Card|Scotiabank|Visa|scene|150||0|@Scene+ Travel hotels and car rentals:4;all:1;@Sobeys-family grocery stores:3[cap $50,000/yr combined, then 1];gro:2[cap $50,000/yr combined, then 1];din:2[cap $50,000/yr combined, then 1];trn:2[cap $50,000/yr combined, then 1];ent:2[cap $50,000/yr combined, then 1]
+bmo-ascend-business-mastercard|BMO Ascend Business Mastercard|BMO|Mastercard|bmo|0||1|all:1;gas:2[cap $50,000/yr combined, then 1];off:2[cap $50,000/yr combined, then 1];tel:2[cap $50,000/yr combined, then 1]
+scotiabank-american-express-card|Scotiabank American Express Card|Scotiabank|Amex|scene|0||0|@Scene+ Travel hotels and car rentals:4;all:1;gro:2;ent:2;din:2;gas:2;trn:2;str:2
+nbc-allure-mastercard|National Bank Allure Mastercard|National Bank|Mastercard|cash|0||0|all:0.5
+mbna-rewards-world-elite-mastercard|MBNA Rewards World Elite Mastercard|MBNA|Mastercard|mbna|120||0|all:1;gro:5;din:5;rec:5;str:5;tel:5
+vancity-enviro-visa-classic|Vancity enviro Visa Classic|Vancity|Visa|vancity|0||0|all:0.5;tvl:1
+bmo-cashback-world-elite-business-mastercard|BMO CashBack World Elite Business Mastercard|BMO|Mastercard|cash|175|0|1|all:1.25;gas:5[cap $1,000/statement combined, then 1.25%];rec:4[cap $1,000/statement combined, then 1.25%];off:3[cap $1,000/statement combined, then 1.25%];tel:3[cap $1,000/statement combined, then 1.25%]
+bmo-ascend-world-elite-mastercard|BMO Ascend World Elite Mastercard|BMO|Mastercard|bmo|150|0|0|all:1;tvl:5;din:3;str:3;rec:3;ent:3;tel:3
+desjardins-cash-back-visa-card|Desjardins Cash Back Visa|Desjardins|Visa|cash|0||0|all:0.5;rec:2;din:2;trn:2;ent:2
+neo-world-mastercard-everywhere|Neo World Mastercard - Everywhere|Neo Financial|Mastercard|cash|0||0|all:1
+neo-secured-world-mastercard-gas|Neo Secured World Mastercard - Gas & Grocery|Neo Financial|Mastercard|cash|120||0|all:0.5;gro:2;gas:2;rec:2
+more-rewards-rbc-visa-infinite-card|More Rewards RBC Visa Infinite Card|RBC|Visa|more_rewards|0||0|all:4;din:8;gas:8;@More Rewards partner stores (Save-On-Foods, Pharmasave and others):8
+manulifemoney-visa-infinite-card|Manulife Bank Visa Infinite Card|Manulife Bank|Visa|cash|139|0|0|all:1;drg:2[cap $25,000/yr, then 1%];din:1.5[cap $25,000/yr, then 1%];tvl:1.5[cap $25,000/yr, then 1%];ent:1.5[cap $25,000/yr, then 1%]
+bmo-blue-rewards-business-mastercard|BMO Blue Rewards Business Mastercard|BMO|Mastercard|blue_rewards|0||1|all:1;@Blue Rewards Travel (Expedia) and partners (Pharmasave, Global Pet Foods, others):10[cap $15,000/yr, then 1];gas:2[cap $1,000/statement, then 1]
+rogers-world-elite-mastercard|Rogers Red World Elite Mastercard|Rogers Bank|Mastercard|cash|0||0|all:1.5;@Rogers purchases:5
+coast-capital-cash-back-mastercard|Coast Capital Cash Back Mastercard|Coast Capital|Mastercard|cash|0||0|all:0.5
+pc-world-elite-mastercard|PC World Elite Mastercard|PC Financial|Mastercard|pc_optimum|0||0|all:10;@Shoppers Drug Mart / Pharmaprix:45;@Loblaw banner grocery stores:30;@Esso / Mobil fuel (30 pts per litre):20
+pc-world-mastercard|PC World Mastercard|PC Financial|Mastercard|pc_optimum|0||0|all:10;@Shoppers Drug Mart / Pharmaprix:35;@Loblaw banner grocery stores:20;@Esso / Mobil fuel (30 pts per litre):20
+bmo-rewards-business-mastercard|BMO Ascend World Elite Business Mastercard|BMO|Mastercard|bmo|175|0|1|all:1.5;gas:4[cap $50,000/yr combined, then 1.5];off:4[cap $50,000/yr combined, then 1.5];tel:4[cap $50,000/yr combined, then 1.5]
+rbc-avion-visa-platinum|RBC Avion Visa Platinum|RBC|Visa|avion|120||0|all:1
+desjardins-cash-back-world-elite-mastercard|Desjardins Cash Back World Elite Mastercard|Desjardins|Mastercard|cash|100||0|all:1;gro:4[cap $10,000/yr, then 1%];din:3[cap $6,000/yr, then 1%];trn:3;ent:3
+moi-rbc-visa-credit-card|moi RBC Visa Credit Card|RBC|Visa|moi|0||0|all:1;din:2;gas:2
+bmo-blue-rewards-world-elite-business-mastercard|BMO Blue Rewards World Elite Business Mastercard|BMO|Mastercard|blue_rewards|175|0|1|all:1.25;@Blue Rewards Travel (Expedia) and partners (Pharmasave, Global Pet Foods, others):12.5[cap $25,000/yr, then 1.25];gas:2.5[cap $1,000/statement, then 1.25]
+rbc-ion-plus-visa-card|RBC ION+ Visa Card|RBC|Visa|avion_premium|48||0|all:1;gro:3;gas:3;trn:3;str:3;din:3
+vancity-enviro-visa-infinite-privilege|Vancity enviro Visa Infinite Privilege|Vancity|Visa|vancity|245||0|all:1.5;trn:5;gro:3;tvl:3
+westjet-rbc-world-elite-mastercard-business|WestJet RBC World Elite Mastercard for Business|RBC|Mastercard|westjet|175||1|all:1.5;tel:3;@WestJet Vacations:3
+rogers-red-world-legend-mastercard|Rogers Red World Legend Mastercard|Rogers Bank|Mastercard|cash|495||0|all:2;@Rogers purchases:5
+neo-secured-world-elite-mastercard-gas|Neo Secured World Elite Mastercard - Gas & Grocery|Neo Financial|Mastercard|cash|149||0|all:1;gro:5;rec:4;gas:3
+united-mileageplus-neo-world-elite-mastercard|United MileagePlus Neo World Elite Mastercard|Neo Financial|Mastercard|united|89||0|all:0.75;@United Airlines:1.25;gro:1;din:1
+desjardins-visa-business-advantage-card|Desjardins Visa Business Advantage Card|Desjardins|Visa|bonusdollars|25||1|all:1
+rbc-cash-back-preferred-world-elite-mastercard-card|RBC Cash Back Preferred World Elite Mastercard|RBC|Mastercard|cash|120||0|all:1;gas:3;trn:3;gro:3;din:3;str:3
+nbc-world-elite-mastercard|National Bank World Elite Mastercard|National Bank|Mastercard|nbc|150|0|0|all:1;din:5[cap $2,500/statement total, then 2];gro:5[cap $2,500/statement total, then 2];gas:2;rec:2
+scotia-momentum-visa-infinite-card|Scotia Momentum Visa Infinite+ Card|Scotiabank|Visa|cash|120|0|0|all:1;gro:4[cap $25,000/yr combined, then 1%];rec:4[cap $25,000/yr combined, then 1%];tel:4[cap $25,000/yr combined, then 1%];gas:2[cap $25,000/yr combined, then 1%];trn:2[cap $25,000/yr combined, then 1%];str:4[cap $25,000/yr combined, then 1%]
+eq-bank-card|EQ Bank Card (prepaid)|EQ Bank|Mastercard|cash|0||0|all:0.5
+rbc-cash-back-mastercard-card|RBC Cash Back Mastercard|RBC|Mastercard|cash|0||0|all:0.5;gro:2[cap $6,000/yr, then 1%];gas:1;trn:1
+scotia-momentum-mastercard|Scotia Momentum Mastercard|Scotiabank|Mastercard|cash|0||0|all:0.5;gro:1;gas:1;drg:1;rec:1
+capital-one-quicksilver-world-mastercard|Capital One Quicksilver World Mastercard|Capital One|Mastercard|cash|0||0|all:1;gro:3;gas:3
+td-business-travel-visa-card|TD Business Travel Visa Card|TD|Visa|td|149|0|1|all:2;trn:6;din:6;str:6;rec:6
+td-business-cash-back-visa-card|TD Business Cash Back Visa Card|TD|Visa|cash|0||1|all:0.5;rec:2[cap $15,000/yr combined, then 0.5%];gas:2[cap $15,000/yr, then 0.5%];trn:2[cap $15,000/yr, then 0.5%];str:2[cap $15,000/yr combined, then 0.5%];off:2[cap $15,000/yr, then 0.5%]
+cibc-dividend-visa-infinite-card|CIBC Dividend Visa Infinite Card|CIBC|Visa|cash|120|0|0|all:1;@CIBC by Expedia:2;gas:4[cap $20,000/yr combined, then 1%];gro:4[cap $20,000/yr combined, then 1%];din:2[cap $50,000/yr total, then 1%];rec:2[cap $50,000/yr total, then 1%];trn:2[cap $50,000/yr total, then 1%]
+bmo-cashback-mastercard|BMO CashBack Mastercard|BMO|Mastercard|cash|0||0|all:0.5;gro:3[cap $500/statement, then 0.5%];rec:1[cap $500/statement combined, then 0.5%];str:1[cap $500/statement combined, then 0.5%]
+home-trust-preferred-visa|Home Trust Preferred Visa|Home Trust|Visa|cash|0||0|all:1
+td-aeroplan-visa-business-card|TD Aeroplan Visa Business Card|TD|Visa|aeroplan|149|0|1|all:1;@Air Canada:2;trn:1.5;din:1.5;tel:1.5;tvl:1.5
+westjet-rbc-world-elite-mastercard-card|WestJet RBC World Elite Mastercard|RBC|Mastercard|westjet|139||0|all:1.5;gro:2;gas:2;trn:2;@WestJet:2
+wealthsimple-visa-infinite-card|Wealthsimple Visa Infinite+ Card|Wealthsimple|Visa|cash|240||0|all:2
+air-france-klm-world-elite-mastercard|Air France KLM World Elite Mastercard|Brim Financial|Mastercard|flying_blue|132|0|0|all:1;din:2
+brim-world-elite-mastercard|Brim World Elite Mastercard|Brim Financial|Mastercard|cash|89||0|all:1
+neo-world-mastercard-gas|Neo World Mastercard - Gas & Grocery|Neo Financial|Mastercard|cash|0||0|all:0.5;gro:2[cap $1,000/month, then 0.5%];gas:2[cap $1,000/month, then 0.5%];rec:2[cap $500/month, then 0.5%]
+american-express-aeroplan-reserve-card|American Express Aeroplan Reserve Card|American Express|Amex|aeroplan|599||0|all:1.25;@Air Canada:3;din:2;@Hyatt:2
+marriott-bonvoy-bright-american-express-card|Marriott Bonvoy Bright American Express Card|American Express|Amex|marriott|0||0|all:1.25;@Marriott Bonvoy hotels:3;din:2
+atb-world-elite-mastercard|ATB World Elite Mastercard|ATB Financial|Mastercard|atb|120|0|0|all:2;tvl:8;gro:6;gas:6;ent:6
+bmo-cashback-mastercard-for-students|BMO CashBack Mastercard for students|BMO|Mastercard|cash|0||0|all:0.5;gro:3[cap $500/statement, then 0.5%];rec:1
+cibc-visa-aventura-en|CIBC Aventura Visa Card for Students|CIBC|Visa|aventura|0||0|all:0.5;gro:1;drg:1;gas:1
+bmo-cashback-business-mastercard|BMO CashBack Business Mastercard|BMO|Mastercard|cash|0||1|all:0.75;gas:1.5[cap $1,000/statement, then 0.75%];tel:1.5[cap $1,000/statement, then 0.75%];off:1.5[cap $1,000/statement, then 0.75%]
+scotia-momentum-for-business-no-fee-visa-card|Scotia Momentum for business No Fee Visa Card|Scotiabank|Visa|cash|0||1|all:1
+bmo-blue-rewards-mastercard|BMO Blue Rewards Mastercard|BMO|Mastercard|blue_rewards|0||0|all:0.5;@Blue Rewards Travel (Expedia) and partners (Pharmasave, Global Pet Foods, others):5[cap $15,000/yr, then 0.5];liq:1[cap $500/statement combined, then 0.5];whc:1[cap $500/statement combined, then 0.5];gro:1[cap $500/statement combined, then 0.5];gas:1[cap $500/statement combined, then 0.5]
+nbc-echo-cashback-mastercard|National Bank ECHO Cashback Mastercard|National Bank|Mastercard|cash|30||0|all:1;gas:1.5;gro:1.5;onl:1.5
+scotia-momentum-visa-card|Scotia Momentum Visa Card|Scotiabank|Visa|cash|49||0|all:1;trn:2[cap $25,000/yr combined, then 1%];drg:2[cap $25,000/yr combined, then 1%];rec:2[cap $25,000/yr combined, then 1%];gro:2[cap $25,000/yr combined, then 1%];str:2[cap $25,000/yr combined, then 1%];gas:2[cap $25,000/yr combined, then 1%]
+walmart-rewards-world-mastercard|Walmart Rewards World Mastercard|Walmart (Duo Bank)|Mastercard|cash|0||0|all:1;gas:1.25
+cibc-dividend-visa-card|CIBC Dividend Visa Card|CIBC|Visa|cash|0||0|all:0.5;@CIBC by Expedia:1;gro:2[cap $20,000/yr combined, then 0.5%];din:1[cap $30,000/yr total, then 0.5%];gas:1[cap $30,000/yr total, then 0.5%];trn:1[cap $30,000/yr total, then 0.5%];rec:1[cap $30,000/yr total, then 0.5%]
+scotiagold-passport-visa-card|ScotiaGold Passport Visa Card|Scotiabank|Visa|scene|110|0|0|all:1
+neo-secured-world-elite-mastercard-shop|Neo Secured World Elite Mastercard - Shop & Dine|Neo Financial|Mastercard|cash|149||0|all:1;din:5;off:3;onl:3
+cibc-aventura-visa-card|CIBC Aventura Visa Card|CIBC|Visa|aventura|0||0|all:0.5;@CIBC Rewards Centre travel:1;drg:1;gro:1;gas:1
+walmart-rewards-mastercard|Walmart Rewards Mastercard|Walmart (Duo Bank)|Mastercard|cash|0||0|all:1
+servus-world-elite-mastercard|Servus World Elite Mastercard|Servus Credit Union|Mastercard|cash|150||0|all:2
+cibc-costco-mastercard|CIBC Costco Mastercard|CIBC|Mastercard|cash|0||0|all:1;din:3;gas:2;@Costco gas stations:3;@Costco.ca:2
+cibc-dividend-visa-card-for-students|CIBC Dividend Visa Card for Students|CIBC|Visa|cash|0||0|all:0.5;gro:2[cap $20,000/yr combined, then 0.5%];trn:1[cap $30,000/yr total, then 0.5%];rec:1[cap $30,000/yr total, then 0.5%];gas:1[cap $30,000/yr total, then 0.5%];din:1[cap $30,000/yr total, then 0.5%]
+rogers-mastercard|Rogers Red Mastercard|Rogers Bank|Mastercard|cash|0||0|all:1;@Rogers purchases:5
+desjardins-odyssey-visa-infinite-privilege-card|Desjardins Odyssey Visa Infinite Privilege Card|Desjardins|Visa|bonusdollars|395||0|all:1.5;ent:4;din:4;gro:3;tvl:3;trn:4
+atb-gold-cash-rewards-mastercard|ATB Gold Cash Rewards Mastercard|ATB Financial|Mastercard|cash|0||0|all:0.5;str:2;gro:2;din:2;gas:1
+nbc-platinum-mastercard|National Bank Platinum Mastercard|National Bank|Mastercard|nbc|70||0|all:0.67;gro:2[cap $1,000/statement total, then 1.5];din:2[cap $1,000/statement total, then 1.5];rec:1.5;gas:1.5;tvl:1.5
+scotiabank-gold-american-express-card|Scotiabank Gold American Express Card|Scotiabank|Amex|scene|120||0|@Scene+ Travel hotels and car rentals:4;all:1;@Sobeys-family grocery stores:6[cap $50,000/yr combined, then 1];gro:5[cap $50,000/yr combined, then 1];ent:5[cap $50,000/yr combined, then 1];din:5[cap $50,000/yr combined, then 1];gas:3[cap $50,000/yr combined, then 1];str:3[cap $50,000/yr combined, then 1];trn:3[cap $50,000/yr combined, then 1]
+neo-world-elite-mastercard-gas|Neo World Elite Mastercard - Gas & Grocery|Neo Financial|Mastercard|cash|149||0|all:1;gro:5[cap $1,000/month, then 1%];rec:4[cap $500/month, then 1%];gas:3[cap $1,000/month, then 1%]
+neo-world-elite-mastercard-shop|Neo World Elite Mastercard - Shop & Dine|Neo Financial|Mastercard|cash|149||0|all:1;din:5[cap $1,000/month, then 1%];onl:3[cap $1,000/month, then 1%];off:3[cap $1,000/month, then 1%]
+neo-world-elite-mastercard-everywhere|Neo World Elite Mastercard - Everywhere|Neo Financial|Mastercard|cash|149||0|all:2[cap $4,000/month, then 1%]
+cibc-aventura-gold-visa-card|CIBC Aventura Gold Visa Card|CIBC|Visa|aventura|139|0|0|all:1;@CIBC Rewards Centre travel:2;drg:1.5;gro:1.5;gas:1.5
+the-platinum-card|American Express Platinum Card|American Express|Amex|amex_mr|799||0|all:1;tvl:2;din:2
+triangle-mastercard|Triangle Mastercard|Canadian Tire Bank|Mastercard|triangle|0||0|all:0.8;@Canadian Tire / Sport Chek / Mark's:4;gro:1.5
+scotiabank-passport-visa-infinite-business-card|Scotiabank Passport Visa Infinite Business Card|Scotiabank|Visa|scene|199|0|1|all:1.5
+american-express-cobalt-card|American Express Cobalt Card|American Express|Amex|amex_mr|191.88||0|all:1;din:5[cap $2,500/month combined, then 1];gro:5[cap $2,500/month combined, then 1];str:3;trn:2;gas:2
+simplii-financial-cash-back-visa-card|Simplii Financial Cash Back Visa Card|Simplii Financial|Visa|cash|0||0|all:0.5;din:4;gro:1.5;drg:1.5;gas:1.5;rec:1.5
+national-bank-business-platinum-mastercard|National Bank Business Platinum Mastercard|National Bank|Mastercard|nbc|125||1|all:1.5
+american-express-gold-rewards-card|American Express Gold Rewards Card|American Express|Amex|amex_mr|250||0|all:1;drg:2;gas:2;tvl:2;gro:2
+bmo-viporter-world-elite-mastercard|BMO VIPorter World Elite Mastercard|BMO|Mastercard|viporter|199|0|0|all:1;@Porter Airlines:3;gro:2;cnv:2;trn:2;gas:2;din:2;tvl:2
+american-express-business-gold-rewards-card|American Express Business Gold Rewards Card|American Express|Amex|amex_mr|199||1|all:1
+neo-world-mastercard-shop|Neo World Mastercard - Shop & Dine|Neo Financial|Mastercard|cash|0||0|all:0.5;onl:2[cap $500/month, then 0.5%];off:2[cap $500/month, then 0.5%];din:2
+bmo-eclipse-rise-visa-card|BMO eclipse rise Visa Card|BMO|Visa|bmo|0||0|all:0.5;rec:2.5;gro:2.5;din:2.5
+desjardins-business-visa-card|Desjardins Visa Business Card|Desjardins|Visa|bonusdollars|60|0|1|all:1
+vancity-enviro-visa-infinite|Vancity enviro Visa Infinite|Vancity|Visa|vancity|120|0|0|all:1.25;trn:5;gro:2.5;tvl:2
+avion-visa-infinite-rbc|RBC Avion Visa Infinite Card|RBC|Visa|avion|120||0|all:1;tvl:1.25
+prepaid-mastercard-koho-extra|KOHO Prepaid Mastercard (Extra plan)|KOHO|Mastercard|cash|144||0|all:0.25;gro:1.5;trn:1.5;gas:1.5
+green-card-american-express|American Express Green Card|American Express|Amex|amex_mr|0||0|all:1
+tangerine-money-back-credit-card|Tangerine Money-Back Credit Card|Tangerine|Mastercard|cash|0||0|all:0.5;gas:2;gro:2
+vancity-enviro-visa-gold|Vancity enviro Visa Gold|Vancity|Visa|vancity|99||0|all:1;tvl:2
+scene-visa-card|Scotiabank Scene+ Visa Card|Scotiabank|Visa|scene|0||0|@Scene+ Travel hotels and car rentals:4;all:1;gro:2
+tangerine-world-mastercard|Tangerine Money-Back World Mastercard|Tangerine|Mastercard|cash|0||0|all:0.5;gro:2;gas:2
+cibc-aventura-visa-card-for-business|CIBC Aventura Visa Card for Business|CIBC|Visa|aventura|139|0|1|all:1;gas:1.5;tvl:1.5;trn:1.5;@CIBC Rewards Centre travel:2
+neo-money-card|Neo Money Card|Neo Financial|Mastercard|cash|0||0|all:0;gro:1;gas:1
+simplycash-from-american-express|SimplyCash Card from American Express|American Express|Amex|cash|0||0|all:1.25;gas:2;gro:2
+ja-money-card-powered-by-neo|JA Money card powered by Neo|Neo Financial|Mastercard|cash|0||0|all:0.5;din:5;ent:2
+scotia-momentum-no-fee-visa-card|Scotia Momentum No-Fee Visa Card|Scotiabank|Visa|cash|0||0|all:0.5;gro:1;gas:1;drg:1;trn:1;rec:1;str:1
+bmo-blue-rewards-world-elite-mastercard|BMO Blue Rewards World Elite Mastercard|BMO|Mastercard|blue_rewards|150|0|0|all:1;@Blue Rewards Travel (Expedia) and partners (Pharmasave, Global Pet Foods, others):10[cap $25,000/yr, then 1];liq:2[cap $500/statement combined, then 1];whc:2[cap $500/statement combined, then 1];gro:2[cap $500/statement combined, then 1];gas:2[cap $500/statement combined, then 1]
+american-express-aeroplan-business-reserve-card|American Express Aeroplan Business Reserve Card|American Express|Amex|aeroplan|599||1|all:1.25;@Air Canada:3;tvl:2;@Hyatt:2.5
+brim-mastercard|Brim Mastercard|Brim Financial|Mastercard|cash|0||0|all:0.5
+cathay-world-elite-mastercard-neo|Cathay World Elite Mastercard powered by Neo|Neo Financial|Mastercard|asia_miles|180||0|all:1;@Cathay Pacific:4
+hilton-honors-american-express-card|Hilton Honors American Express Card|American Express|Amex|hilton|150||0|all:2;@Hilton hotels:6;gas:4;gro:4;din:4
+marriott-bonvoy-american-express-card|Marriott Bonvoy American Express Card|American Express|Amex|marriott|120||0|all:2;@Marriott Bonvoy hotels:5
+bmo-cashback-world-elite-mastercard|BMO CashBack World Elite Mastercard|BMO|Mastercard|cash|139|0|0|all:1;gro:5[cap $500/statement, then 1%];trn:4[cap $300/statement, then 1%];gas:3[cap $300/statement, then 1%];str:2[cap $500/statement combined, then 1%];rec:2[cap $500/statement combined, then 1%]
+bmo-eclipse-visa-infinite-privilege-card|BMO eclipse Visa Infinite Privilege Card|BMO|Visa|bmo|599||0|all:1;drg:5;din:5;tvl:5;gro:5;gas:5
+bmo-eclipse-visa-infinite-card|BMO eclipse Visa Infinite Card|BMO|Visa|bmo|120|0|0|all:1;trn:5;gas:5;din:5;gro:5
+cibc-aventura-visa-infinite-privilege-card|CIBC Aventura Visa Infinite Privilege Card|CIBC|Visa|aventura|499||0|all:1.25;@CIBC Rewards Centre travel:3;gro:2;gas:2;din:2;trn:2;ent:2
+manulifemoney-visa-platinum-card|Manulife Bank Visa Platinum Card|Manulife Bank|Visa|cash|0||0|all:0.5;drg:1.5[cap $15,000/yr, then 0.5%];tvl:1[cap $15,000/yr, then 0.5%];din:1[cap $15,000/yr, then 0.5%];ent:1[cap $15,000/yr, then 0.5%]
+rbc-avion-visa-infinite-business-card|RBC Avion Visa Infinite Business Card|RBC|Visa|avion|175|0|1|all:1.25
+rbc-visa-avion-business|RBC Avion Visa Business Card|RBC|Visa|avion|120|0|1|all:1
+wealthsimple-visa-infinite-privilege-card|Wealthsimple Visa Infinite Privilege Card|Wealthsimple|Visa|cash|240||0|all:2
+td-cash-back-visa-card|TD Cash Back Visa Card|TD|Visa|cash|0||0|all:0.5;str:1;gro:1;rec:1;gas:1;trn:1
+westjet-rbc-mastercard-card|WestJet RBC Mastercard|RBC|Mastercard|westjet|39||0|all:1;din:1.5;str:1.5;@WestJet:1.5
+desjardins-odyssey-world-elite-mastercard-card|Desjardins Odyssey World Elite Mastercard|Desjardins|Mastercard|bonusdollars|130||0|all:1;gro:3[cap $10,000/yr combined, then 1%];din:3[cap $6,000/yr combined, then 1%];ent:2;tvl:2[cap $20,000/yr combined, then 1%];trn:2
+td-rewards-visa-card|TD Rewards Visa Card|TD|Visa|td|0||0|all:1;din:3[cap $5,000/yr, then 1];gro:3[cap $5,000/yr, then 1];trn:3[cap $5,000/yr, then 1];rec:2[cap $5,000/yr, then 1];str:2[cap $5,000/yr, then 1]
+cibc-aeroplan-visa-infinite-privilege-card|CIBC Aeroplan Visa Infinite Privilege Card|CIBC|Visa|aeroplan|599||0|all:1.25;@Air Canada:2;din:1.5;tvl:1.5;gro:1.5;drg:1.5;gas:1.5
+rbc-ion-visa-card|RBC ION Visa Card|RBC|Visa|avion_premium|0||0|all:1;gas:1.5;str:1.5;gro:1.5;trn:1.5
+rbc-business-cash-back-mastercard-card|RBC Business Cash Back Mastercard|RBC|Mastercard|cash|0||1|all:1[cap $65,000/yr total, then 0%]
+td-platinum-travel-visa-card|TD Platinum Travel Visa Card|TD|Visa|td|89|0|0|all:1.5;trn:4.5[cap $15,000/yr, then 1.5];gro:4.5[cap $15,000/yr, then 1.5];din:4.5[cap $15,000/yr, then 1.5];rec:3[cap $15,000/yr, then 1.5];str:3[cap $15,000/yr, then 1.5]
+nbc-world-mastercard|National Bank World Mastercard|National Bank|Mastercard|nbc|115||0|all:1.25
+prepaid-mastercard-koho-essential|KOHO Prepaid Mastercard (Core plan)|KOHO|Mastercard|cash|0||0|all:0;gro:1;trn:1
+rbc-avion-visa-infinite-privilege-card|RBC Avion Visa Infinite Privilege Card|RBC|Visa|avion|399||0|all:1.25
+desjardins-cash-back-mastercard|Desjardins Cash Back Mastercard|Desjardins|Mastercard|cash|0||0|all:0.5;din:2;rec:2;trn:2;ent:2
+prepaid-mastercard-koho-everything|KOHO Prepaid Mastercard (Everything plan)|KOHO|Mastercard|cash|177||0|all:0.5;gas:2;gro:2;trn:2
+pc-insiders-world-elite-mastercard|PC Insiders World Elite Mastercard|PC Financial|Mastercard|pc_optimum|120|0|0|all:10;@Shoppers Drug Mart / Pharmaprix:50;@Loblaw banner grocery stores:40;@Esso / Mobil fuel (30 pts per litre):20
+rbc-british-airways-visa-infinite-card|RBC British Airways Visa Infinite|RBC|Visa|avios|165||0|all:1;din:2
+neo-secured-world-elite-mastercard-everywhere|Neo Secured World Elite Mastercard - Everywhere|Neo Financial|Mastercard|cash|149||0|all:2
+bmo-viporter-mastercard|BMO VIPorter Mastercard|BMO|Mastercard|viporter|89|0|0|all:0.5;@Porter Airlines:2;gro:1;trn:1;din:1;gas:1;cnv:1;tvl:1
+more-rewards-rbc-visa-card|More Rewards RBC Visa Card|RBC|Visa|more_rewards|0||0|all:3;din:5;gas:5;@More Rewards partner stores (Save-On-Foods, Pharmasave and others):5
