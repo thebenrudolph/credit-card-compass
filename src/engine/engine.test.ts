@@ -229,3 +229,37 @@ describe("network acceptance", () => {
     expect(r.notAccepted).toHaveLength(2);
   });
 });
+
+describe("store cards at their own stores (alpha report, Dec 13)", () => {
+  const BENS = [COBALT, PC, WSP, "td-cash-back-visa-card"];
+  it("No Frills: Amex isn't taken, so PC World Elite's 30x (3%) wins over 2%", async () => {
+    const { detect } = await import("../detect/detect");
+    const d = detect({ hostname: "www.nofrills.ca", domain: "nofrills.ca", siteKey: "nofrills.ca", facts: null, overrides: { "nofrills.ca": "grocery" } });
+    expect(d.notAccepted).toEqual(["Amex"]);
+    const r = recommend(BENS, { total: 21.19, category: "grocery", domain: "nofrills.ca", notAccepted: d.notAccepted }, cat, bench, WSP);
+    expect(r.best?.card.id).toBe(PC);
+    expect(r.best?.earn).toBeCloseTo(0.64, 2);
+    expect(r.notAccepted.map((x) => x.card.id)).toEqual([COBALT]);
+  });
+
+  it("PC bonus covers every Loblaw grocery banner", () => {
+    for (const domain of ["loblaws.ca", "nofrills.ca", "realcanadiansuperstore.ca", "atlanticsuperstore.ca", "zehrs.ca",
+      "fortinos.ca", "valumart.ca", "wholesaleclub.ca", "yourindependentgrocer.ca", "independentcitymarket.ca", "provigo.ca", "maxi.ca", "pcexpress.ca"]) {
+      expect(earnFor(card(PC), { total: 100, category: "grocery", domain }, cat, bench).reason.source, domain).toBe("merchant");
+    }
+  });
+
+  it("Walmart Mastercard earns 3% at walmart.ca", () => {
+    expect(earn("walmart-rewards-mastercard", { total: 100, category: "other", domain: "walmart.ca" })).toBeCloseTo(3, 6);
+  });
+
+  it("Amazon.ca Rewards Mastercard earns 2.5% at amazon.ca", () => {
+    expect(earn("mastercard-rewards-amazon-qc", { total: 100, category: "other", domain: "amazon.ca" })).toBeCloseTo(2.5, 6);
+  });
+
+  it("Triangle earns 4% at Party City and Atmosphere", () => {
+    for (const domain of ["partycity.ca", "atmosphere.ca"]) {
+      expect(earn("triangle-mastercard", { total: 100, category: "other", domain })).toBeCloseTo(4, 6);
+    }
+  });
+});
