@@ -17,4 +17,10 @@ describe("normalize saved state", () => {
     const s = normalize({ values: { preset: "nope", custom: { amex_mr: 2, x: -1, y: "3", z: 99 } } });
     expect(s.values).toEqual({ preset: "benchmark", custom: { amex_mr: 2 } });
   });
+  it("keeps valid per-site categories and drops unknown ones", () => {
+    expect(normalize({ overrides: { "walmart.ca": "grocery", "x.com": "nope" } }).overrides).toEqual({ "walmart.ca": "grocery" });
+  });
+  it("drops an unknown last category", () => {
+    expect(normalize({ lastCategory: "gas" }).lastCategory).toBe("grocery");
+  });
 });

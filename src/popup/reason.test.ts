@@ -25,4 +25,8 @@ describe("reason line", () => {
     expect(reasonText(e, cat)).toContain("Only the first $2,500 earns the bonus (monthly cap); the rest earns 1x.");
     expect(reasonText(e, cat)).toContain("Includes the 2.5% foreign transaction fee.");
   });
+  it("says when a card has no FX fee", () => {
+    const e = earnFor(card("wealthsimple-visa-infinite-card"), { total: 100, category: "other", currency: "USD" }, cat, v);
+    expect(reasonText(e, cat)).toBe("2% cash back on all other. No foreign transaction fee.");
+  });
 });
