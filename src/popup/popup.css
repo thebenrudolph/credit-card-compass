@@ -239,3 +239,10 @@ body.tab .screen{border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.18);overf
 .btn.small{flex:none;height:32px;padding:0 14px;font-size:12.5px}
 .ranked.off li{opacity:.55}
 .ranked.off .art{filter:grayscale(1)}
+.best .uplift.quiet{background:rgba(255,255,255,.1);color:#dff3eb;font-weight:600}
+.fine.report{text-align:center;margin-top:2px}
+.linkish{background:none;border:0;padding:0;font:inherit;color:var(--forest);text-decoration:underline;cursor:pointer}
+.lede{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.ranked.glance li{padding:6px 10px}
+.ranked.glance .dot{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:none}
+.ranked.glance .dot svg{width:15px;height:15px}

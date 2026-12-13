@@ -2,7 +2,7 @@
 
 Chrome extension (Manifest V3) that tells a Canadian shopper which card in their wallet earns the most on a purchase, in dollars. Guidance only: it never asks for card numbers and never touches payments.
 
-**Status: Phase 3 (detects the category).** When you open the popup on a web page, it reads that tab's domain, cart total and currency, then predicts the category: your saved pick for the site first, then a hand-curated map of 130 Canadian shopping sites (`src/data/merchants.json`), then page signals (schema.org types and English/French keywords). It only asks when it isn't sure, and shows a badge (Saved, Matched, Likely, Guess). Stores that don't take a network (Costco and Amex) set those cards aside. When a cart page shows only a subtotal, the popup uses it and says so. See the [build plan](https://claude.ai/artifact/YWRgKSaHZRaZ7s6feEoR4D) for all phases.
+**Status: Phase 4 (private alpha, v0.4.0).** Everything from Phase 3, plus toolbar icons, a wallet preview after adding cards, quiet mode (keeps your default card when switching earns under $1 and under 1 point), a "copy details" report button for testers, and end-to-end tests in real Chrome (`npm run e2e`, also in CI). Testers: see [TESTING.md](TESTING.md). Category detection reads your saved pick, then a curated map of 130 Canadian stores, then page signals. See the [build plan](https://claude.ai/artifact/YWRgKSaHZRaZ7s6feEoR4D) for all phases.
 
 ## Try it
 ```sh
