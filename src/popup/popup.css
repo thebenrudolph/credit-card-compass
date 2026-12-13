@@ -1,0 +1,233 @@
+/* Credit Card Compass popup styles.
+ * Colour note: the brand guide PDF labels its swatches navy #040774, lime #00F6A1 and grey #929497,
+ * but the swatches it actually draws (and the logo, pass and prototypes) are forest #014b3e and
+ * green #02d866. We follow what the guide shows. Grey #929497 is kept for lines and icons only:
+ * it is too light for text (about 3:1 on white), so body text uses a darker grey.
+ * Type: Raleway for everything. Ben chose sans serif headlines over the guide's Caslon Graphique (Dec 12, 2026).
+ */
+:root{
+  color-scheme: light dark;
+  --forest: #014b3e;
+  --forest-deep: #01362d;
+  --green: #02d866;
+  --grey: #929497;
+  --bg: light-dark(#f3f6f4, #0b1714);
+  --surface: light-dark(#ffffff, #13241f);
+  --raised: light-dark(#eef3f0, #1a2e28);
+  --ink: light-dark(#0f1f1b, #eef5f2);
+  --muted: light-dark(#56625f, #a6b4b0);
+  --line: light-dark(#dde5e1, #26392f);
+  --tint: light-dark(#e2f8eb, #0f3a2c);
+  --tint-ink: light-dark(#01624d, #7ff0b2);
+  --amber: light-dark(#9a5b00, #f2b54a);
+  --amber-bg: light-dark(#fff3dc, #3a2a0d);
+  --red: light-dark(#a8361a, #ff9b7d);
+  --red-bg: light-dark(#fde8e1, #3d1b12);
+  /* category tones, from the Compass Pass icon set */
+  --t-grocery: #5fd36e; --t-dining: #c8d88a; --t-gas: #1e4a3c; --t-travel: #5fb8ad; --t-other: #1a2e2c;
+  --display: "Raleway", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "Raleway", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r: 14px;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 var(--sans);font-variant-numeric:lining-nums tabular-nums;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+svg{display:block}
+use[href^="#i-"]{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+a{color:var(--tint-ink)}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:6px}
+
+/* ---------- Popup frame: Chrome caps popups at 800×600 ---------- */
+.screen{width:360px;height:580px;display:none;flex-direction:column;background:var(--bg);overflow:hidden}
+.screen.on{display:flex}
+.body{flex:1;overflow-y:auto;padding:14px 16px 16px;scrollbar-width:thin}
+.body.center{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:36px}
+
+/* header bar */
+.bar{display:flex;align-items:center;gap:8px;height:52px;padding:0 10px 0 8px;border-bottom:1px solid var(--line);background:var(--surface);flex:none}
+.bar h2{flex:1;margin:0;font-size:15px;font-weight:700;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar.brand{background:var(--forest);color:#fff;border:0;padding-left:14px}
+.bar.brand h2{font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:-.01em}
+.bar .mark{width:28px;height:28px;color:#fff}
+.icon-btn{width:36px;height:36px;border:0;background:none;border-radius:10px;display:grid;place-items:center;cursor:pointer;color:inherit;flex:none}
+.icon-btn svg{width:20px;height:20px}
+.icon-btn:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.count{font-size:12px;font-weight:600;color:var(--muted)}
+.ic{width:18px;height:18px;flex:none}
+
+/* footer actions */
+.actions{flex:none;padding:12px 16px 14px;background:var(--surface);border-top:1px solid var(--line);display:flex;gap:8px}
+.btn{flex:1;height:44px;border-radius:999px;border:0;font-weight:700;font-size:14px;cursor:pointer;letter-spacing:.01em}
+.btn.primary{background:var(--forest);color:#fff}
+.btn.primary:hover{background:var(--forest-deep)}
+.btn.primary:disabled{background:var(--line);color:var(--muted);cursor:not-allowed}
+.btn.ghost{background:none;border:1.5px solid var(--line);color:var(--ink);flex:.8}
+.btn.done{background:var(--green);color:var(--forest-deep)}
+
+/* type */
+.display{font-family:var(--display);font-weight:800;line-height:1.02;letter-spacing:-.02em;margin:0}
+.title-sm{font-family:var(--display);font-weight:800;letter-spacing:-.01em;font-size:20px;line-height:1.1;margin:4px 0 10px}
+.label{font-size:12px;font-weight:700;color:var(--muted);margin:18px 0 8px}
+.fine{font-size:12px;color:var(--muted);margin:12px 0 0}
+.muted{color:var(--muted);margin:0 0 16px}
+
+/* ---------- 1. Welcome ---------- */
+.hero{background:var(--forest);color:#fff;padding:26px 22px 24px;flex:none;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-40px;width:200px;height:200px;border-radius:50%;border:28px solid rgba(2,216,102,.12)}
+.hero-logo{width:52px;height:52px;color:#fff;margin-bottom:12px}
+.hero .display{font-size:36px}
+.hero .display span{color:var(--green)}
+.hero p{margin:10px 0 0;color:#cfe9df;font-size:14px}
+.promises{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.promises li{display:flex;gap:12px;align-items:flex-start}
+.promises .ic{width:34px;height:34px;padding:8px;border-radius:10px;background:var(--tint);color:var(--tint-ink)}
+.promises b{display:block;font-size:14px}
+.promises span{display:block;color:var(--muted);font-size:12.5px}
+
+/* ---------- 2. Wallet ---------- */
+.search{display:flex;align-items:center;gap:8px;height:42px;padding:0 12px;border-radius:12px;background:var(--surface);border:1.5px solid var(--line);color:var(--muted)}
+.search:focus-within{border-color:var(--forest)}
+.search input{flex:1;border:0;background:none;outline:none;font-size:16px;color:var(--ink)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
+.chips button{flex:none;height:30px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-size:12.5px;font-weight:600;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:#fff}
+.card-list{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.pick{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 8px;border-radius:12px;background:var(--surface);border:1.5px solid transparent;cursor:pointer}
+.pick:hover{border-color:var(--line)}
+.pick.sel{border-color:var(--forest);background:color-mix(in srgb,var(--tint) 55%,var(--surface))}
+.pick .meta{flex:1}
+.pick b{display:block;font-size:13.5px;line-height:1.25}
+.pick span{display:block;font-size:12px;color:var(--muted)}
+.tick{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--grey);display:grid;place-items:center;flex:none;color:transparent}
+.sel .tick{background:var(--forest);border-color:var(--forest);color:#fff}
+.tick svg{width:15px;height:15px}
+.pick:not(.sel) .tick svg{visibility:hidden}
+.star{width:30px;height:30px;border:0;background:none;border-radius:8px;display:grid;place-items:center;cursor:pointer;color:var(--grey);flex:none}
+.star svg{width:18px;height:18px}
+.star[aria-pressed=true]{color:#e0a800}
+.star[aria-pressed=true] use{fill:currentColor}
+.pick:not(.sel) .star{visibility:hidden}
+
+/* CSS card face (no issuer artwork) */
+.art{width:46px;height:29px;border-radius:5px;position:relative;flex:none;box-shadow:0 1px 2px rgba(0,0,0,.25);background:linear-gradient(135deg,var(--a1),var(--a2))}
+.art::before{content:"";position:absolute;left:6px;top:9px;width:9px;height:7px;border-radius:2px;background:#d9b968}
+.art::after{content:attr(data-net);position:absolute;right:4px;bottom:2px;font-size:6.5px;font-weight:800;color:rgba(255,255,255,.85);letter-spacing:.02em}
+.art.img{background:none;object-fit:cover}
+.art.lg{width:76px;height:48px;border-radius:7px}
+.art.lg::before{left:9px;top:15px;width:13px;height:10px}
+.art.lg::after{font-size:8px;right:6px;bottom:4px}
+
+/* ---------- 3. Recommendation ---------- */
+.merchant{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.merchant .cat{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none}
+.merchant .cat svg{width:19px;height:19px}
+.merchant .m{flex:1}
+.merchant b{display:block;font-size:14px}
+.merchant span{font-size:12px;color:var(--muted)}
+.merchant .amt{font-weight:800;font-size:15px;text-align:right}
+.merchant .amt small{display:block;font-size:11px;font-weight:600;color:var(--muted)}
+.merchant.compact{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--surface);width:100%;text-align:left}
+.conf{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.conf.high{background:var(--tint);color:var(--tint-ink)}
+.conf.medium{background:var(--amber-bg);color:var(--amber)}
+.conf.low{background:var(--red-bg);color:var(--red)}
+
+.best{border-radius:var(--r);background:var(--forest);color:#fff;overflow:hidden}
+.best .top{display:flex;align-items:center;gap:12px;padding:14px 14px 12px}
+.best .top .k{font-size:11.5px;font-weight:700;color:var(--green);letter-spacing:.02em}
+.best .top b{display:block;font-size:17px;line-height:1.2}
+.best .earn{display:flex;align-items:flex-end;gap:12px;padding:0 14px 12px}
+.best .earn .big{font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:42px;line-height:.95;color:#fff}
+.best .earn .rate{font-size:12.5px;color:#cfe9df;padding-bottom:4px}
+.best .earn .rate b{color:var(--green);font-size:14px;display:block}
+.best .why{margin:0;padding:10px 14px 12px;background:rgba(0,0,0,.18);font-size:12.5px;color:#dff3eb}
+.best .uplift{display:flex;align-items:center;gap:8px;padding:9px 14px;background:var(--green);color:var(--forest-deep);font-weight:700;font-size:13px}
+.best .uplift svg{width:16px;height:16px}
+
+.ranked{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ranked li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--surface)}
+.ranked .meta{flex:1}
+.ranked b{display:block;font-size:13px}
+.ranked span{font-size:11.5px;color:var(--muted)}
+.ranked .v{font-weight:800;font-size:14px;text-align:right}
+.ranked .v small{display:block;font-weight:600;font-size:11px;color:var(--muted)}
+.tag{font-size:10.5px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 6px;margin-left:4px;vertical-align:1px}
+.estimate{display:flex;gap:6px}
+
+/* ---------- 4. Category check ---------- */
+.ask{padding:12px 14px;border-radius:var(--r);background:var(--surface);border-left:4px solid var(--amber)}
+.ask .q{margin:0;font-size:15px;font-weight:600}
+.ask .why{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+.cat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}
+.cat-grid button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 2px 7px;border-radius:12px;border:1.5px solid transparent;background:var(--surface);cursor:pointer;font-size:10.5px;font-weight:600;line-height:1.15;text-align:center;min-height:68px}
+.cat-grid .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center}
+.cat-grid .dot svg{width:16px;height:16px}
+.cat-grid button[aria-checked=true]{border-color:var(--forest);background:var(--tint)}
+.mini-result{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--raised);font-size:13px;margin-bottom:10px}
+.mini-result .meta{flex:1}
+.mini-result b{display:block}
+.mini-result span{font-size:12px;color:var(--muted)}
+.mini-result .v{font-weight:800;font-size:15px}
+.check{display:flex;align-items:center;gap:8px;font-size:13px;padding:5px 0;cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--forest);margin:0}
+
+/* category tones */
+.tone-grocery{background:var(--t-grocery);color:#063b1d}
+.tone-dining{background:var(--t-dining);color:#2e3a07}
+.tone-gas{background:var(--t-gas);color:#fff}
+.tone-travel{background:var(--t-travel);color:#06302b}
+.tone-other{background:var(--t-other);color:#fff}
+
+/* ---------- 5. Settings ---------- */
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:3px;border-radius:12px;background:var(--raised);gap:3px}
+.seg button{height:34px;border:0;border-radius:9px;background:none;font-size:12.5px;font-weight:700;cursor:pointer;color:var(--muted)}
+.seg button[aria-checked=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.values{list-style:none;margin:10px 0 0;padding:0;border-radius:var(--r);background:var(--surface);overflow:hidden}
+.values li{display:flex;align-items:center;gap:10px;padding:9px 12px;border-top:1px solid var(--line)}
+.values li:first-child{border-top:0}
+.values .meta{flex:1}
+.values b{display:block;font-size:13px}
+.values span{font-size:11.5px;color:var(--muted)}
+.cpp{display:flex;align-items:center;gap:2px;height:34px;width:76px;padding:0 8px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg)}
+.cpp:focus-within{border-color:var(--forest)}
+.cpp input{width:100%;border:0;background:none;outline:none;text-align:right;font-weight:700;font-size:14px}
+.cpp i{font-style:normal;color:var(--muted);font-weight:700}
+.values .custom b::after{content:"Custom";margin-left:6px;font-size:10px;font-weight:700;color:var(--amber);background:var(--amber-bg);border-radius:999px;padding:1px 6px;vertical-align:1px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--surface);border-radius:12px;margin-bottom:6px}
+.row>div{flex:1}
+.row b{display:block;font-size:13px}
+.row span{font-size:11.5px;color:var(--muted)}
+.row select{height:34px;max-width:150px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);padding:0 6px;font-size:12.5px;font-weight:600}
+kbd{font:700 11.5px var(--sans);padding:5px 8px;border-radius:7px;background:var(--raised);border:1px solid var(--line)}
+.link{display:flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;text-decoration:none}
+.link .ic{width:15px;height:15px}
+.switch{position:relative;width:44px;height:26px;flex:none;cursor:pointer}
+.switch input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.switch i{position:absolute;inset:0;border-radius:999px;background:var(--line);transition:background .15s}
+.switch i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+.switch input:checked+i{background:var(--forest)}
+.switch input:checked+i::after{transform:translateX(18px)}
+.switch input:focus-visible+i{outline:2px solid var(--green);outline-offset:2px}
+
+/* ---------- 6. Empty ---------- */
+.ghost-cards{position:relative;width:150px;height:96px;margin-bottom:18px}
+.ghost-cards i{position:absolute;width:100px;height:63px;border-radius:9px;border:2px dashed var(--grey);left:25px;top:16px;background:var(--surface)}
+.ghost-cards i:nth-child(1){transform:rotate(-12deg) translate(-24px,4px);opacity:.5}
+.ghost-cards i:nth-child(3){transform:rotate(12deg) translate(24px,4px);opacity:.5}
+.ghost-cards i:nth-child(2){border-style:solid;border-color:var(--forest);background:var(--tint);z-index:1}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---------- React port additions (Phase 1) ---------- */
+/* Opened as a tab on install: centre the popup-sized frame. */
+body.tab{min-height:100vh;display:grid;place-items:center}
+body.tab .screen{border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.18);overflow:hidden}
+/* Purchase row on the recommendation screen: category button + editable amount. */
+.merchant .m.pick-cat{border:0;background:none;padding:0;text-align:left;cursor:pointer;color:inherit}
+.merchant .m.pick-cat span{color:var(--tint-ink);font-weight:600}
+.amount{display:flex;align-items:center;gap:2px;height:38px;width:104px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface)}
+.amount:focus-within{border-color:var(--forest)}
+.amount i{font-style:normal;font-weight:800;color:var(--muted)}
+.amount input{width:100%;border:0;background:none;outline:none;text-align:right;font-weight:800;font-size:15px}
+.not-best{padding:14px;border-radius:var(--r);background:var(--surface);font-size:13px;color:var(--muted)}

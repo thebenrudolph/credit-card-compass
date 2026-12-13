@@ -1,0 +1,31 @@
+{
+  "name": "credit-card-compass",
+  "version": "0.1.0",
+  "description": "Chrome extension that recommends which credit card earns the most at checkout",
+  "scripts": {
+    "dev": "vite",
+    "build:data": "python3 scripts/build_catalogue.py",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "package": "npm run build && cd dist && zip -qr ../credit-card-compass.zip ."
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "playwright-core": "^1.66.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@fontsource/raleway": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "private": true,
+  "type": "module"
+}

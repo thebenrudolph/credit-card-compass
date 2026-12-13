@@ -1,0 +1,24 @@
+# issuer fact-check notes Dec 12 2026 (batch 2)
+rbc-avion-visa-infinite-business-card: confirmed 1.25 pts/$, cap $75,000/yr, fee 175
+westjet-rbc-world-elite-mastercard-business: confirmed 1.5 base, 3 telecom/shipping/electronics, 3 WestJet Vacations, up to 6 WestJet flights; fee 175
+rbc-visa-avion-business: confirmed 1 pt/$, fee 120
+rbc-business-cash-back-mastercard-card: confirmed 1% (2% first 3 months), fee 0
+td-business-travel-visa-card: confirmed 6 dining/EV/transit, 6 streaming+recurring, 6 foreign currency, 2 other; fee 149
+td-aeroplan-visa-business-card: confirmed AC 2, 1.5 travel/transit/dining/EV, 1.5 shipping/internet/cable/phone, 1 other; fee 149
+td-business-cash-back-visa-card: confirmed 2% gas/EV/transit, recurring/streaming, office; 0.5% other
+scotia-momentum-for-business-visa-card: confirmed 3% gas/EV, dining, office, recurring; 2% professional services; 1% other; fee 79
+scotia-momentum-for-business-no-fee-visa-card: confirmed 1%
+scotiabank-passport-visa-infinite-business-card: confirmed 1.5x, fee 199
+scotiagold-passport-visa-card: issuer page returns 404; card may be discontinued
+neo (all 12 World/World Elite variants incl. secured): confirmed via neofinancial.com/credit-cards: World Shop&Dine 2/2/0.5, Gas&Grocery 2/2/2/0.5, Everywhere 1; WE Shop&Dine 5/3/1, Gas&Grocery 5/4/3/1, Everywhere 2; WE fee 149
+desjardins-bonus-visa-card / desjardins-cash-back-visa-card / desjardins-cash-back-mastercard: confirmed 2% restaurants, entertainment, alt. transportation, pre-authorized payments (first $3,600/yr), 0.5% other
+desjardins-odyssey-gold-visa-card: issuer lists 2% restaurants/entertainment/alt transport/pre-auth/travel, 0.65 other; no 1% categories -> removed the 1% extras
+desjardins-cash-back-world-elite-mastercard: confirmed 4 gro (cap 10k), 3 din (cap 6k), 3 ent, 3 alt transport, 1 other
+desjardins-odyssey-world-elite-mastercard-card: confirmed
+desjardins-odyssey-visa-infinite-privilege-card: 3 gro, 4 din, 4 ent, 4 alt transport (added trn:4), up to 3 travel, 1.5 other, cap $25k
+pc-world-elite-mastercard / pc-insiders-world-elite-mastercard: confirmed via pcfinancial.ca hub (3%/4.5% and 4%/5% grocery/SDM, 1% else)
+tangerine-money-back-credit-card / tangerine-world-mastercard: confirmed 2% in up to 3 chosen categories, 0.5% else
+tangerine-rewards-world-elite-mastercard: confirmed 1.5x Scene+ in 3 accelerator categories, 1x else
+rogers cards: 5% cash back on eligible Rogers purchases (added); Legend 2% with Rogers service (1.5% without)
+simplii-financial-cash-back-visa-card: confirmed 4% restaurants/bars/coffee (cap $5k/yr), 1.5% gas/grocery/drugstore/pre-auth (cap $15k/yr), 0.5% else
+home-trust-preferred-visa: confirmed 1%, no annual or FX fee
