@@ -1,6 +1,6 @@
 {
   "name": "credit-card-compass",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Chrome extension that recommends which credit card earns the most at checkout",
   "scripts": {
     "dev": "vite",
