@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Credit Card Compass",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "See which of your credit cards earns the most on a purchase. Guidance only: no card numbers, no payments.",
   "action": {
     "default_popup": "popup.html",
